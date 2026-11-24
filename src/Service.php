@@ -1,10 +1,10 @@
 <?php
 
-namespace Youvision\ThinkUeditor;
+namespace Initearth\ThinkUeditor;
 
 use think\Service as BaseService;
-use Youvision\ThinkUeditor\Command\Publish;
-use Youvision\ThinkUeditor\Support\Config;
+use Initearth\ThinkUeditor\Command\Publish;
+use Initearth\ThinkUeditor\Support\Config;
 
 class Service extends BaseService
 {

@@ -1,11 +1,11 @@
 <?php
 
-namespace Youvision\ThinkUeditor\Controller;
+namespace Initearth\ThinkUeditor\Controller;
 
 use think\Request;
 use think\Response;
-use Youvision\ThinkUeditor\Support\Config;
-use Youvision\ThinkUeditor\Support\Uploader;
+use Initearth\ThinkUeditor\Support\Config;
+use Initearth\ThinkUeditor\Support\Uploader;
 
 class Server
 {

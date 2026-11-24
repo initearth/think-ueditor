@@ -1,7 +1,7 @@
 <?php
 
 use think\facade\Route;
-use Youvision\ThinkUeditor\Controller\Server;
+use Initearth\ThinkUeditor\Controller\Server;
 
 $path = config('ueditor.route', '/ueditor/server');
 

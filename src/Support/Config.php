@@ -1,6 +1,6 @@
 <?php
 
-namespace Youvision\ThinkUeditor\Support;
+namespace Initearth\ThinkUeditor\Support;
 
 class Config
 {

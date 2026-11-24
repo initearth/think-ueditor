@@ -1,5 +1,5 @@
 {
-    "name": "youvision/think-ueditor",
+    "name": "initearth/think-ueditor",
     "authors": [
         {
             "name": "initearth",
@@ -26,7 +26,7 @@
     },
     "autoload": {
         "psr-4": {
-            "Youvision\\ThinkUeditor\\": "src/"
+            "Initearth\\ThinkUeditor\\": "src/"
         }
     },
     "extra": {
@@ -36,7 +36,7 @@
         },
         "think": {
             "services": [
-                "Youvision\\ThinkUeditor\\Service"
+                "Initearth\\ThinkUeditor\\Service"
             ],
             "config": {
                 "ueditor": "config/ueditor.php"

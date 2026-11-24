@@ -1,6 +1,6 @@
 <?php
 
-namespace Youvision\ThinkUeditor\Command;
+namespace Initearth\ThinkUeditor\Command;
 
 use think\console\Command;
 use think\console\input\Option;

@@ -1,6 +1,6 @@
 <?php
 
-namespace Youvision\ThinkUeditor\Support;
+namespace Initearth\ThinkUeditor\Support;
 
 use think\file\UploadedFile;
 use Throwable;

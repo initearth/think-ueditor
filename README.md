@@ -16,7 +16,7 @@ UEditor Plus 的 ThinkPHP 8 集成包，内置前端静态资源与后端上传�
 ## 安装
 
 ```bash
-composer require youvision/think-ueditor
+composer require initearth/think-ueditor
 ```
 
 安装后 ThinkPHP 会自动完成：
@@ -34,7 +34,7 @@ php think ueditor:publish
 升级包之后重新发布并覆盖：
 
 ```bash
-composer update youvision/think-ueditor
+composer update initearth/think-ueditor
 php think ueditor:publish --force
 ```
 
