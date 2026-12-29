@@ -19,13 +19,21 @@ composer require initearth/think-ueditor
 
 ## 配置项
 
+配置键名与 UEditor Plus 4.5.0 的 `ueditor.config.js`（`UEDITOR_CONFIG`）一一对应，主要分组如下：
+
 | 配置项 | 说明 |
 | --- | --- |
-| `enable` / `route` / `middleware` | 接口开关、路由地址与中间件（由应用实现读取） |
-| `image` / `scrawl` / `video` / `audio` / `file` | 各上传类型的 action、字段名、大小与扩展名白名单 |
-| `catcher` / `manager` | 远程抓取与在线管理配置 |
-| `toolbar_shows` / `shortcut_menu_shows` | 工具栏与右键菜单显示项 |
-| `toolbar_icons` / `file_cloud` | 自定义按钮图标与云上传弹窗参数 |
+| `UEDITOR_HOME_URL` / `UEDITOR_CORS_URL` / `serverUrl` | 静态资源根路径、跨域资源路径与统一接口地址 |
+| `debug` / `loadConfigFromServer` / `serverHeaders` | 调试开关、服务端配置加载与统一请求头 |
+| `toolbars` / `toolbarShows` | 83 个内置按钮的分组与逐项显隐开关 |
+| `shortcutMenu` / `shortcutMenuShows` | 右键快捷菜单项与显隐开关 |
+| `imageConfig` / `videoConfig` / `audioConfig` / `formulaConfig` | 插入图片/视频/音频/公式配置 |
+| `uploadServiceEnable` / `autoSaveEnable` / `ai` / `aiFunctions` | 自定义上传、自动保存与 AI 智能配置 |
+| `autotypeset` / `wordCount` / `maximumWords` / `catchRemoteImageEnable` | 自动排版、字数统计与远程图片抓取 |
+| `fullscreen` / `initialContent` / `focus` / `readonly` | 初始化全屏、初始内容、焦点与只读 |
+| `toolbarIcons` / `fileCloud` | 本项目扩展：自定义按钮图标与云上传弹窗参数 |
+
+函数型配置项（如 `serverResponsePrepare`、`toolbarCallback`、`uploadServiceUpload`、`tipError`）在 PHP 中以注释说明，由前端实现；上传 action、鉴权与存储等服务端配置由应用接口实现，参见 `examples/config/ueditor.php`。
 
 ## 独立示例项目
 

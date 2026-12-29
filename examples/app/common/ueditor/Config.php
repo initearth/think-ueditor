@@ -15,7 +15,8 @@ final class Config
     /** @param array<string, mixed> $userConfig */
     public function __construct(array $userConfig = [], private readonly ?string $rootPath = null)
     {
-        $default = require dirname(__DIR__, 3) . '/config/ueditor.php';
+        $frontend = require dirname(__DIR__, 3) . '/config/ueditor.php';
+        $default = self::mergeRecursive(self::serverDefaults(), $frontend);
         $this->values = self::mergeRecursive($default, $userConfig);
         $this->actions = [
             'config' => Action::Config,
@@ -133,10 +134,82 @@ final class Config
             'fileManagerListSize' => (int) $this->get('manager.file.list_size'),
             'fileManagerAllowFiles' => array_values((array) $this->get('manager.file.allow_exts', [])),
 
-            'toolbarShows' => (object) (array) $this->get('toolbar_shows', []),
-            'shortcutMenuShows' => (object) (array) $this->get('shortcut_menu_shows', []),
-            'toolbarIcons' => (object) (array) $this->get('toolbar_icons', []),
-            'fileCloud' => (object) (array) $this->get('file_cloud', []),
+            'toolbarShows' => (object) (array) $this->get('toolbarShows', []),
+            'shortcutMenuShows' => (object) (array) $this->get('shortcutMenuShows', []),
+            'toolbarIcons' => (object) (array) $this->get('toolbarIcons', []),
+            'fileCloud' => (object) (array) $this->get('fileCloud', []),
+        ];
+    }
+
+    /**
+     * 服务端 action、鉴权与存储默认配置。
+     * examples/config/ueditor.php 与根配置一致，仅描述 UEDITOR_CONFIG 前端项，
+     * 因此服务端专属键在此提供默认值，可由应用通过构造参数覆盖。
+     *
+     * @return array<string, mixed>
+     */
+    private static function serverDefaults(): array
+    {
+        return [
+            'enable' => true,
+            'image' => [
+                'action' => 'uploadimage',
+                'field' => 'upfile',
+                'max_size' => 10 * 1024 * 1024,
+                'allow_exts' => ['.jpg', '.jpeg', '.png', '.gif', '.webp', '.bmp'],
+                'insert_align' => 'none',
+                'compress_enable' => true,
+                'compress_border' => 5000,
+            ],
+            'scrawl' => [
+                'action' => 'uploadscrawl',
+                'field' => 'upfile',
+                'max_size' => 10 * 1024 * 1024,
+                'allow_exts' => ['.png', '.jpg', '.jpeg', '.gif', '.webp', '.bmp'],
+                'insert_align' => 'none',
+            ],
+            'video' => [
+                'action' => 'uploadvideo',
+                'field' => 'upfile',
+                'max_size' => 100 * 1024 * 1024,
+                'allow_exts' => ['.mp4', '.webm', '.ogg', '.mov'],
+            ],
+            'audio' => [
+                'action' => 'uploadaudio',
+                'field' => 'upfile',
+                'max_size' => 50 * 1024 * 1024,
+                'allow_exts' => ['.mp3', '.wav', '.ogg', '.m4a'],
+            ],
+            'file' => [
+                'action' => 'uploadfile',
+                'field' => 'upfile',
+                'max_size' => 50 * 1024 * 1024,
+                'allow_exts' => ['.zip', '.rar', '.7z', '.pdf', '.doc', '.docx', '.xls', '.xlsx', '.ppt', '.pptx', '.txt'],
+            ],
+            'catcher' => [
+                'action' => 'catchimage',
+                'field' => 'source',
+                'max_size' => 10 * 1024 * 1024,
+                'allow_exts' => ['.jpg', '.jpeg', '.png', '.gif', '.webp'],
+            ],
+            'manager' => [
+                'image' => [
+                    'action' => 'listimage',
+                    'list_size' => 20,
+                    'allow_exts' => ['.jpg', '.jpeg', '.png', '.gif', '.webp', '.bmp'],
+                    'insert_align' => 'none',
+                ],
+                'file' => [
+                    'action' => 'listfile',
+                    'list_size' => 20,
+                    'allow_exts' => ['.zip', '.rar', '.7z', '.pdf', '.doc', '.docx', '.xls', '.xlsx', '.ppt', '.pptx', '.txt'],
+                ],
+            ],
+            'storage' => [
+                'root' => '',
+                'url' => '/storage',
+                'date_format' => 'Ymd',
+            ],
         ];
     }
 

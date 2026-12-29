@@ -19,11 +19,11 @@ var ue = UE.getEditor('editor', {
 
 ## 工具栏与右键菜单
 
-`config/ueditor.php` 中的 `toolbar_shows` 与 `shortcut_menu_shows` 可下发为 `toolbarShows` / `shortcutMenuShows`：
+`config/ueditor.php` 中的 `toolbarShows` 与 `shortcutMenuShows` 与 `ueditor.config.js` 键名一致，可直接下发：
 
 ```php
-'toolbar_shows' => ['ai' => true],
-'shortcut_menu_shows' => ['ai' => false],
+'toolbarShows' => ['ai' => true],
+'shortcutMenuShows' => ['ai' => false],
 ```
 
 也可以在前端初始化时直接配置：
@@ -35,7 +35,7 @@ var ue = UE.getEditor('editor', {
 });
 ```
 
-自定义按钮脚本与图标运行时由宿主页面自行实现，后端只提供 `toolbar_icons` 与 `file_cloud` 配置。
+自定义按钮脚本与图标运行时由宿主页面自行实现，后端只提供 `toolbarIcons` 与 `fileCloud` 配置。
 
 ## 浏览器缓存
 

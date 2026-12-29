@@ -39,7 +39,7 @@ php -S 127.0.0.1:8100 preview-router.php
 
 - 文件上传与涂鸦调用 `Initearth\ThinkUploader\Uploader::uploadResult()`，动态声明 `filesystem.disks.ueditor`（`type => initearth`），将 `max_size`/`allow_exts` 映射为 `fileSize`/`fileExt` 规则，写入 `ueditor/{type}/{date}` 目录
 - 响应由 `initearth/think-response` 构建，经 `UeditorFormatter` 与 `Responder` 适配为 UEditor 顶层 JSON/JSONP，保留回调白名单与 `X-Content-Type-Options: nosniff`
-- 静态资源位于 `public/component/ueditor`，layui 位于 `public/component/layui`；演示页加载 layui 后暴露 `window.layer`，自定义 `filecloud` 按钮调用 `layer.open` 打开 `file_cloud.url`（主 Composer 包不引入 layui）
+- 静态资源位于 `public/component/ueditor`，layui 位于 `public/component/layui`；演示页加载 layui 后暴露 `window.layer`，自定义 `filecloud` 按钮调用 `layer.open` 打开 `fileCloud.url`（主 Composer 包不引入 layui）
 
 ## 安全说明
 

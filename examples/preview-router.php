@@ -125,7 +125,7 @@ if (str_starts_with($path, '/storage/')) {
     return $serveFile($storageDir, substr($path, strlen('/storage/')));
 }
 
-// file_cloud.url 默认指向的 iframe 演示页
+// fileCloud.url 默认指向的 iframe 演示页
 if ($path === '/layer/test/1.html') {
     header('Content-Type: text/html; charset=utf-8');
     header('X-Content-Type-Options: nosniff');
@@ -136,7 +136,7 @@ if ($path === '/layer/test/1.html') {
 <body style="font-family:system-ui,sans-serif;padding:16px">
 <h2 style="font-size:16px">云上传窗口示例</h2>
 <p>此页面由 <code>examples/preview-router.php</code> 提供，用于演示 <code>layer.open</code> 打开的 iframe 地址。</p>
-<p>实际项目中请在 <code>config/ueditor.php</code> 的 <code>file_cloud.url</code> 配置您的云上传页面。</p>
+<p>实际项目中请在 <code>config/ueditor.php</code> 的 <code>fileCloud.url</code> 配置您的云上传页面。</p>
 </body>
 </html>
 HTML;
