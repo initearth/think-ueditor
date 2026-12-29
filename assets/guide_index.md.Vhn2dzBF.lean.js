@@ -1,1 +1,0 @@
-import{_ as i,o,c as a,a2 as l}from"./chunks/framework.D-kZwDkc.js";const f=JSON.parse('{"title":"简介","description":"","frontmatter":{},"headers":[],"relativePath":"guide/index.md","filePath":"guide/index.md"}'),d={name:"guide/index.md"};function t(c,e,r,n,h,s){return o(),a("div",null,[...e[0]||(e[0]=[l("",8)])])}const p=i(d,[["render",t]]);export{f as __pageData,p as default};
