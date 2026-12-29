@@ -1,6 +1,6 @@
 # 前端接入
 
-自行准备 UEditor Plus 前端产物并放入 `public/component/ueditor/` 后接入：
+将 UEditor Plus 前端产物放入应用的 `public/component/ueditor/` 后接入：
 
 ```html
 <script>window.UEDITOR_HOME_URL = '/component/ueditor/';</script>
@@ -15,11 +15,11 @@ var ue = UE.getEditor('editor', {
 </script>
 ```
 
-`loadConfigFromServer` 为 `true` 时，前端会请求 `serverUrl?action=config` 获取上传配置，再按配置中的 action 名称与字段名发起上传。
+`loadConfigFromServer` 为 `true` 时，前端会请求 `serverUrl?action=config` 获取上传配置，再按配置中的 action 名称与字段名发起上传。本包只提供 `config/ueditor.php`，接口实现由应用自行完成（可参照 `examples/` 独立项目）。
 
 ## 工具栏与右键菜单
 
-后端 `config/ueditor.php` 中的 `toolbar_shows` 与 `shortcut_menu_shows` 会作为 `toolbarShows` / `shortcutMenuShows` 下发给前端：
+`config/ueditor.php` 中的 `toolbar_shows` 与 `shortcut_menu_shows` 可下发为 `toolbarShows` / `shortcutMenuShows`：
 
 ```php
 'toolbar_shows' => ['ai' => true],
@@ -35,7 +35,7 @@ var ue = UE.getEditor('editor', {
 });
 ```
 
-自定义按钮（如 `filecloud`）及图标运行时脚本由宿主页面自行实现，后端仅下发 `toolbarIcons` 与 `fileCloud` 配置，详见[配置接口](./configuration.md)。
+自定义按钮脚本与图标运行时由宿主页面自行实现，后端只提供 `toolbar_icons` 与 `file_cloud` 配置。
 
 ## 浏览器缓存
 

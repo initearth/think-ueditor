@@ -1,0 +1,29 @@
+{
+    "name": "initearth/think-ueditor-example",
+    "description": "UEditor Plus ThinkPHP 8 上传接口示例（独立项目）",
+    "type": "project",
+    "license": "Apache-2.0",
+    "require": {
+        "php": ">=8.4",
+        "initearth/think-response": "^9.0",
+        "initearth/think-uploader": "dev-main",
+        "topthink/framework": "^8.1"
+    },
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../../think-uploader",
+            "options": {
+                "symlink": true
+            }
+        }
+    ],
+    "autoload": {
+        "psr-4": {
+            "app\\": "app/"
+        }
+    },
+    "config": {
+        "sort-packages": true
+    }
+}

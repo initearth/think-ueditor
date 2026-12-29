@@ -1,6 +1,7 @@
 <?php
 
-// 前端配置接口配置：仅用于向 UEditor Plus 下发 config，本包不处理上传请求。
+// UEditor Plus 前端配置文件：安装时复制为应用 config/ueditor.php。
+// 本包仅提供配置文件，配置接口、上传接口与前端静态资源示例见独立的 examples/ 项目。
 
 return [
     // 是否启用配置接口，关闭后返回“UEditor 接口已关闭”

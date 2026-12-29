@@ -1,0 +1,45 @@
+# UEditor Plus 上传接口示例（独立项目）
+
+本目录是与 `initearth/think-ueditor` Composer 包**完全隔离**的独立示例项目。主包仅提供 `config/ueditor.php` 配置文件，不承担任何接口实现、响应封装与静态资源；本目录自行管理依赖、上传接口与前端资源。
+
+## 依赖
+
+| 依赖 | 说明 |
+| --- | --- |
+| `initearth/think-uploader` `dev-main` | 本地 `path` 仓库 `../../think-uploader`（`D:\AiCode\packagist\think-uploader`），文件上传与 base64 涂鸦统一调用 `Uploader::uploadResult()` |
+| `initearth/think-response` `^9.0` | 统一响应服务，配合 `app\common\ueditor\UeditorFormatter` 输出 UEditor Plus 原生顶层 JSON/JSONP |
+| `topthink/framework` `^8.1` | ThinkPHP 框架 |
+
+主包 `initearth/think-ueditor` 仅提供 `config/ueditor.php` 配置文件，安装时复制到宿主应用；本示例自带同款配置文件，不反向依赖主包。
+
+## 目录结构
+
+| 文件 | 说明 |
+| --- | --- |
+| `app/controller/UeditorController.php` | 统一入口，处理 `config` 与全部上传/列表/抓取 action |
+| `app/common/ueditor/*.php` | 配置、上传校验、本地存储、涂鸦、远程抓取与响应适配 |
+| `config/ueditor.php` | 上传、鉴权与前端下发配置 |
+| `route/ueditor.php` | 注册 `/ueditor/server` 路由并绑定中间件 |
+| `public/component/ueditor/` | UEditor Plus 4.5.0 `dist` 静态资源与自定义按钮/图标脚本 |
+| `public/ueditor-demo.html` | 编辑器接入演示页 |
+| `preview-router.php` | 仅用于本地 `php -S` 预览，勿用于生产 |
+
+## 快速运行
+
+```bash
+cd examples
+composer install
+php -S 127.0.0.1:8100 preview-router.php
+```
+
+访问 `http://127.0.0.1:8100/ueditor-demo.html`。也可在项目根目录执行 `php -S 127.0.0.1:8100 examples/preview-router.php`。
+
+## 实现要点
+
+- 文件上传与涂鸦调用 `Initearth\ThinkUploader\Uploader::uploadResult()`，动态声明 `filesystem.disks.ueditor`（`type => initearth`），将 `max_size`/`allow_exts` 映射为 `fileSize`/`fileExt` 规则，写入 `ueditor/{type}/{date}` 目录
+- 响应由 `initearth/think-response` 构建，经 `UeditorFormatter` 与 `Responder` 适配为 UEditor 顶层 JSON/JSONP，保留回调白名单与 `X-Content-Type-Options: nosniff`
+- 静态资源统一位于 `public/component/ueditor`；自定义 `filecloud` 按钮通过宿主页面已加载的 layui `layer.open` 打开 `file_cloud.url`，示例不引入 layui
+
+## 安全说明
+
+生产环境务必配置登录鉴权中间件或 `auth` 回调；确保 `public/storage` 不解析 PHP；远程图片抓取默认关闭，开启后启用公网 IP 校验、重定向逐跳校验与响应体积限制。

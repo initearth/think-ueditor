@@ -10,51 +10,32 @@
             "role": "Developer"
         }
     ],
-    "description": "UEditor Plus 的 ThinkPHP 8 配置接口包",
+    "description": "UEditor Plus 的 ThinkPHP 8 配置文件包",
     "type": "library",
     "license": "Apache-2.0",
     "keywords": [
         "thinkphp",
         "ueditor",
         "ueditor-plus",
-        "editor"
+        "editor",
+        "config"
     ],
     "support": {
         "issues": "https://github.com/initearth/think-ueditor/issues",
         "source": "https://github.com/initearth/think-ueditor"
     },
     "require": {
-        "php": ">=8.4",
-        "topthink/framework": "^8.1"
-    },
-    "require-dev": {
-        "phpstan/phpstan": "^2.1",
-        "phpunit/phpunit": "^11.5"
-    },
-    "autoload": {
-        "psr-4": {
-            "Initearth\\ThinkUeditor\\": "src/"
-        }
-    },
-    "autoload-dev": {
-        "psr-4": {
-            "Initearth\\ThinkUeditor\\Tests\\": "tests/"
-        }
+        "php": ">=8.4"
     },
     "scripts": {
-        "test": "phpunit",
-        "analyse": "phpstan analyse --no-progress --memory-limit=512M",
+        "lint": "php -l config/ueditor.php",
         "check": [
             "@composer validate --strict",
-            "@test",
-            "@analyse"
+            "@lint"
         ]
     },
     "extra": {
         "think": {
-            "services": [
-                "Initearth\\ThinkUeditor\\Service"
-            ],
             "config": {
                 "ueditor": "config/ueditor.php"
             }

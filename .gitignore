@@ -1,6 +1,8 @@
 /vendor/
 /node_modules/
 /composer.lock
+/examples/vendor/
+/examples/composer.lock
 /.phpunit.cache/
 /build/
 /docs/.vitepress/cache/

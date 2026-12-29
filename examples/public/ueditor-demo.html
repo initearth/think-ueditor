@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>UEditor Plus 示例</title>
+    <style>
+        body { max-width: 960px; margin: 40px auto; padding: 0 20px; font-family: system-ui, sans-serif; }
+        h1 { font-size: 22px; }
+    </style>
+</head>
+<body>
+<h1>UEditor Plus × ThinkPHP 8 上传接口示例</h1>
+<p>前端静态资源位于 <code>public/component/ueditor</code>，接口地址为 <code>/ueditor/server</code>。本页演示宿主调用 layui <code>layer.open</code> 打开云上传窗口。</p>
+
+<script>window.UEDITOR_HOME_URL = '/component/ueditor/';</script>
+<script src="/component/ueditor/ueditor.config.js"></script>
+<script src="/component/ueditor/ueditor.all.js"></script>
+<script src="/component/ueditor/ueditor-icons.js"></script>
+<script src="/component/ueditor/ueditor-buttons.js"></script>
+<script>
+    // 仅用于本页演示 layer.open 调用；实际项目由宿主页面加载 layui，示例包不引入
+    window.layer = {
+        open: function (options) {
+            var mask = document.createElement('div');
+            mask.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,' + (options.shade || 0.8) + ');z-index:99999;display:flex;align-items:center;justify-content:center;';
+            var box = document.createElement('div');
+            box.style.cssText = 'background:#fff;width:' + (options.area && options.area[0] || '380px') + ';height:' + (options.area && options.area[1] || '80%') + ';position:relative;box-shadow:0 2px 20px rgba(0,0,0,.2);';
+            var header = document.createElement('div');
+            header.style.cssText = 'padding:10px 14px;border-bottom:1px solid #eee;font-size:14px;';
+            header.textContent = options.title || '云上传';
+            var close = document.createElement('button');
+            close.textContent = '关闭';
+            close.style.cssText = 'float:right;';
+            close.onclick = function () { document.body.removeChild(mask); };
+            header.appendChild(close);
+            var iframe = document.createElement('iframe');
+            iframe.src = options.content;
+            iframe.style.cssText = 'width:100%;height:calc(100% - 42px);border:0;';
+            box.appendChild(header);
+            box.appendChild(iframe);
+            mask.appendChild(box);
+            document.body.appendChild(mask);
+            if (options.shadeClose) {
+                mask.onclick = function (e) { if (e.target === mask) document.body.removeChild(mask); };
+            }
+        }
+    };
+</script>
+
+<script id="editor" type="text/plain" style="height:500px"></script>
+<script>
+    var toolbars = UEDITOR_CONFIG.toolbars.map(function (row) { return row.slice(); });
+    toolbars[toolbars.length - 1].push('filecloud');
+
+    var ue = UE.getEditor('editor', {
+        serverUrl: '/ueditor/server',
+        toolbars: toolbars
+    });
+
+    // file_cloud.url 为空或未加载 layer 时，点击云上传按钮触发该事件
+    ue.addListener('filecloud', function () {
+        ue.execCommand('insertHtml', '<p>[云上传]</p>');
+    });
+</script>
+</body>
+</html>

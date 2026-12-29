@@ -11,7 +11,7 @@ export default defineConfig({
   base,
   lang: 'zh-CN',
   title: 'think-ueditor',
-  description: 'UEditor Plus 的 ThinkPHP 8 配置接口包，上传接口以原生示例提供',
+  description: 'UEditor Plus 的 ThinkPHP 8 配置文件包，示例项目完全隔离',
   cleanUrls: true,
   lastUpdated: false,
   ignoreDeadLinks: false,
@@ -24,7 +24,7 @@ export default defineConfig({
     ['meta', { property: 'og:title', content: 'think-ueditor' }],
     ['meta', {
       property: 'og:description',
-      content: 'UEditor Plus 的 ThinkPHP 8 配置接口包，上传接口以原生示例提供',
+      content: 'UEditor Plus 的 ThinkPHP 8 配置文件包，示例项目完全隔离',
     }],
   ],
 
@@ -42,7 +42,7 @@ export default defineConfig({
         items: [
           { text: '简介', link: '/guide/' },
           { text: '安装', link: '/guide/installation' },
-          { text: '配置接口', link: '/guide/configuration' },
+          { text: '配置文件', link: '/guide/configuration' },
           { text: '前端接入', link: '/guide/frontend' },
           { text: '常见问题', link: '/guide/faq' },
         ],
