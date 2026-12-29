@@ -11,8 +11,8 @@
 | `serverUrl` | 服务器统一请求接口路径，默认 `/ueditor/server` |
 | `loadConfigFromServer` | 是否从服务器获取配置 |
 | `serverHeaders` | 服务器统一请求头信息 |
-| `toolbars` | 工具栏按钮分组（83 个内置按钮与分隔符） |
-| `toolbarShows` | 按按钮名控制工具栏显示（83 个内置按钮逐项中文注释） |
+| `toolbars` | 工具栏按钮分组（83 个内置按钮、`filecloud` 自定义按钮与分隔符） |
+| `toolbarShows` | 按按钮名控制工具栏显示（83 个内置按钮 + `filecloud`，逐项中文注释） |
 | `imageConfig` / `videoConfig` / `audioConfig` / `formulaConfig` | 插入图片、视频、音频与公式的自定义配置 |
 | `uploadServiceEnable` | 是否启用前端自定义上传 |
 | `autoSaveEnable` / `autoSaveRestore` / `autoSaveKey` | 自动保存开关与恢复策略 |
@@ -45,4 +45,4 @@
 
 `fileCloud` 默认指向 `/layer/test/1.html`，示例项目中的 `ueditor-buttons.js` 通过 `UE.registerUI('filecloud', ...)` 读取 `editor.options.fileCloud` 并调用宿主已加载的 layui `layer.open` 打开 iframe；本包不包含任何按钮脚本或 layui。
 
-上传 action、鉴权与存储等服务端配置不属于 `UEDITOR_CONFIG`，由应用接口实现，参见独立的 `examples/config/ueditor.php`。
+上传 action、鉴权与存储等服务端配置不属于 `UEDITOR_CONFIG`，由应用接口实现，参见独立的 `examples/app/common/ueditor/Config.php`。

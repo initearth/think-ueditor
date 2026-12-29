@@ -21,19 +21,14 @@
 </script>
 <script>window.UEDITOR_HOME_URL = '/component/ueditor/';</script>
 <script src="/component/ueditor/ueditor.config.js"></script>
+<script src="/ueditor/config.js"></script>
 <script src="/component/ueditor/ueditor.all.js"></script>
 <script src="/component/ueditor/ueditor-icons.js"></script>
 <script src="/component/ueditor/ueditor-buttons.js"></script>
 
 <script id="editor" type="text/plain" style="height:500px"></script>
 <script>
-    var toolbars = UEDITOR_CONFIG.toolbars.map(function (row) { return row.slice(); });
-    toolbars[toolbars.length - 1].push('filecloud');
-
-    UE.getEditor('editor', {
-        serverUrl: '/ueditor/server',
-        toolbars: toolbars
-    });
+    UE.getEditor('editor');
 </script>
 </body>
 </html>

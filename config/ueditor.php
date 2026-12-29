@@ -9,7 +9,7 @@ declare(strict_types=1);
  * 键名与前端 ueditor.config.js 保持一致，可直接 json_encode 下发或由应用按需覆盖。
  * 函数型配置项（serverResponsePrepare、toolbarCallback、uploadServiceUpload、selectCallback、
  * tipError、ai.driverRequest、aiFunctions.*.enable 等）不可序列化为 JSON，仅以注释说明，由前端实现。
- * 上传 action、鉴权与存储等服务端配置由应用接口实现，参见 examples/config/ueditor.php。
+ * 上传 action、鉴权与存储等服务端配置由应用接口实现，参见 examples/app/common/ueditor/Config.php。
  */
 
 return [
@@ -44,6 +44,9 @@ return [
             'bold',                           // 加粗
             'italic',                         // 斜体
             'underline',                      // 下划线
+            '|',
+            'filecloud',                      // 云上传（自定义按钮）
+            '|',
             'fontborder',                     // 字符边框
             'strikethrough',                  // 删除线
             'superscript',                    // 上标
@@ -60,17 +63,14 @@ return [
             'insertunorderedlist',            // 无序列表
             'selectall',                      // 全选
             'cleardoc',                       // 清空文档
-            '|',
             'rowspacingtop',                  // 段前距
             'rowspacingbottom',               // 段后距
             'lineheight',                     // 行间距
             'letterspacing',                  // 字间距
-            '|',
             'customstyle',                    // 自定义标题
             'paragraph',                      // 段落格式
             'fontfamily',                     // 字体
             'fontsize',                       // 字号
-            '|',
             'directionalityltr',              // 从左向右输入
             'directionalityrtl',              // 从右向左输入
             'indent',                         // 首行缩进
@@ -82,16 +82,13 @@ return [
             '|',
             'touppercase',                    // 字母大写
             'tolowercase',                    // 字母小写
-            '|',
             'link',                           // 超链接
             'unlink',                         // 取消链接
             'anchor',                         // 锚点
-            '|',
             'imagenone',                      // 图片默认
             'imageleft',                      // 图片左浮动
             'imagecenter',                    // 图片居中
             'imageright',                     // 图片右浮动
-            '|',
             'simpleupload',                   // 单图上传
             'insertimage',                    // 多图上传
             'emotion',                        // 表情
@@ -105,13 +102,11 @@ return [
             'template',                       // 模板
             'background',                     // 背景
             'formula',                        // 公式
-            '|',
             'horizontal',                     // 分隔线
             'date',                           // 日期
             'time',                           // 时间
             'spechars',                       // 特殊字符
             'wordimage',                      // Word 图片转存
-            '|',
             'inserttable',                    // 插入表格
             'deletetable',                    // 删除表格
             'insertparagraphbeforetable',     // 表格前插入行
@@ -125,11 +120,9 @@ return [
             'splittocells',                   // 完全拆分单元格
             'splittorows',                    // 拆分成行
             'splittocols',                    // 拆分成列
-            '|',
             'print',                          // 打印
             'preview',                        // 预览
             'searchreplace',                  // 查询替换
-            '|',
             'contentimport',                  // 导入内容
             'ai',                             // AI 智能助手
             'help',                           // 帮助
@@ -180,9 +173,9 @@ return [
         'link' => false,                         // 超链接
         'unlink' => false,                       // 取消链接
         'anchor' => false,                       // 锚点
-        'imagenone' => true,                     // 图片默认（无浮动）
+        'imagenone' => false,                     // 图片默认（无浮动）
         'imageleft' => false,                    // 图片左浮动
-        'imagecenter' => true,                   // 图片居中
+        'imagecenter' => false,                   // 图片居中
         'imageright' => false,                   // 图片右浮动
         'simpleupload' => false,                 // 单图上传
         'insertimage' => false,                  // 多图上传
@@ -217,8 +210,8 @@ return [
         'splittocols' => false,                  // 拆分成列
         'print' => false,                        // 打印
         'preview' => false,                      // 预览
-        'searchreplace' => true,                 // 查询替换
-        'contentimport' => true,                 // 导入内容
+        'searchreplace' => false,                 // 查询替换
+        'contentimport' => false,                 // 导入内容
         'ai' => true,                            // AI 智能助手
         'help' => false,                         // 帮助
         'filecloud' => true,                     // 云上传（自定义按钮）

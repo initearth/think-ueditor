@@ -90,6 +90,19 @@ $serveFile = static function (string $root, string $relative): bool {
     return true;
 };
 
+if ($path === '/ueditor/config.js') {
+    $frontend = require $exampleDir . '/config/ueditor.php';
+    $json = json_encode(
+        $frontend,
+        JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP
+    );
+    header('Content-Type: application/javascript; charset=utf-8');
+    header('X-Content-Type-Options: nosniff');
+    echo 'window.UEDITOR_CONFIG = Object.assign(window.UEDITOR_CONFIG || {}, ' . $json . ');';
+
+    return true;
+}
+
 if ($path === '/ueditor/server') {
     $request = (new Request())
         ->withServer($_SERVER)

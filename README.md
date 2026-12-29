@@ -25,7 +25,7 @@ composer require initearth/think-ueditor
 | --- | --- |
 | `UEDITOR_HOME_URL` / `UEDITOR_CORS_URL` / `serverUrl` | 静态资源根路径、跨域资源路径与统一接口地址 |
 | `debug` / `loadConfigFromServer` / `serverHeaders` | 调试开关、服务端配置加载与统一请求头 |
-| `toolbars` / `toolbarShows` | 83 个内置按钮的分组与逐项显隐开关 |
+| `toolbars` / `toolbarShows` | 83 个内置按钮与 `filecloud` 自定义按钮的分组、逐项显隐开关 |
 | `shortcutMenu` / `shortcutMenuShows` | 右键快捷菜单项与显隐开关 |
 | `imageConfig` / `videoConfig` / `audioConfig` / `formulaConfig` | 插入图片/视频/音频/公式配置 |
 | `uploadServiceEnable` / `autoSaveEnable` / `ai` / `aiFunctions` | 自定义上传、自动保存与 AI 智能配置 |
@@ -33,7 +33,7 @@ composer require initearth/think-ueditor
 | `fullscreen` / `initialContent` / `focus` / `readonly` | 初始化全屏、初始内容、焦点与只读 |
 | `toolbarIcons` / `fileCloud` | 本项目扩展：自定义按钮图标与云上传弹窗参数 |
 
-函数型配置项（如 `serverResponsePrepare`、`toolbarCallback`、`uploadServiceUpload`、`tipError`）在 PHP 中以注释说明，由前端实现；上传 action、鉴权与存储等服务端配置由应用接口实现，参见 `examples/config/ueditor.php`。
+函数型配置项（如 `serverResponsePrepare`、`toolbarCallback`、`uploadServiceUpload`、`tipError`）在 PHP 中以注释说明，由前端实现；上传 action、鉴权与存储等服务端配置由应用接口实现，参见 `examples/app/common/ueditor/Config.php`。
 
 ## 独立示例项目
 
