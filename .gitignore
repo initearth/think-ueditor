@@ -3,11 +3,9 @@
 /composer.lock
 /examples/vendor/
 /examples/composer.lock
-/.phpunit.cache/
-/build/
+/examples/public/storage/
 /docs/.vitepress/cache/
 /docs/.vitepress/dist/
-/examples*/public/storage/
 .idea/
 .vscode/
 *.log

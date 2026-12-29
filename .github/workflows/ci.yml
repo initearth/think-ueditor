@@ -19,8 +19,31 @@ jobs:
           php-version: '8.4'
           coverage: none
 
-      - name: Validate composer.json
-        run: composer validate --strict
+      - name: Check package
+        run: composer check
 
-      - name: Lint config
-        run: php -l config/ueditor.php
+      - name: Lint example PHP files
+        run: |
+          find examples/app examples/route examples/preview-router.php -name '*.php' -print0 \
+            | xargs -0 -n1 php -l
+
+      - name: Verify example config matches package config
+        run: cmp -s config/ueditor.php examples/config/ueditor.php
+
+      - name: Verify config structure
+        run: |
+          php -r '
+          $c = require "config/ueditor.php";
+          $buttons = [];
+          foreach ($c["toolbars"] as $row) {
+              foreach ($row as $item) {
+                  if ($item !== "|") { $buttons[] = $item; }
+              }
+          }
+          $missing = array_diff($buttons, array_keys($c["toolbarShows"]));
+          if ($missing !== [] || !in_array("filecloud", $buttons, true) || json_encode($c) === false) {
+              fwrite(STDERR, "invalid config\n");
+              exit(1);
+          }
+          echo "buttons=" . count($buttons) . " shows=" . count($c["toolbarShows"]) . "\n";
+          '

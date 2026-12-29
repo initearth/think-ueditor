@@ -1,21 +1,109 @@
 /*!
- * UEditor Plus 自定义工具栏按钮
- * 注册云上传按钮 fileCloud（前端按钮名统一小写为 filecloud），图标来自 config/ueditor.php 的 toolbar_icons。
- * 在 ueditor.all.js 之后、UE.getEditor() 之前引入；按钮名需同时加入 toolbars 与 toolbarShows。
- *
- * 点击行为：
- *   1. config/ueditor.php 的 file_cloud.url 非空且宿主页面已加载 layui 时，
- *      调用宿主全局 layer.open（也兼容 layui.layer.open）打开 iframe 窗口；
- *   2. url 为空或宿主未加载 layer 时，触发编辑器的 filecloud 事件，由宿主页面监听：
- *        ue.addListener('filecloud', function () { ... });
+ * UEditor Plus 自定义按钮与图标运行时
+ * 在 ueditor.all.js 之后、UE.getEditor() 之前引入：
+ *   1. 根据服务端下发的 toolbarIcons 为按钮应用图标与 title/label；
+ *   2. 注册 filecloud 按钮，点击时读取 fileCloud 并调用宿主 layui 的 layer.open。
  */
 (function (global) {
     'use strict';
 
     var UE = global.UE;
-    if (!UE || typeof UE.registerUI !== 'function') {
+    if (!UE || typeof UE.getEditor !== 'function' || typeof UE.registerUI !== 'function') {
         return;
     }
+
+    function safeValue(value) {
+        return String(value).replace(/["'<>;{}]/g, '');
+    }
+
+    function safeUrl(url) {
+        var value = safeValue(url).trim();
+        return /^(https?:\/\/|\/)/i.test(value) ? value : '';
+    }
+
+    function applyIcons(editor) {
+        var icons = editor.options && editor.options.toolbarIcons;
+        if (!icons || typeof icons !== 'object') {
+            return;
+        }
+
+        var keys = Object.keys(icons);
+        var rules = [];
+
+        for (var i = 0; i < keys.length; i++) {
+            var name = keys[i];
+            if (!/^[a-zA-Z0-9_]+$/.test(name)) {
+                continue;
+            }
+
+            var cfg = icons[name];
+            if (!cfg || typeof cfg !== 'object') {
+                continue;
+            }
+
+            var selector = '.edui-default .edui-for-' + name;
+            var before = selector + ' .edui-icon:before';
+            var icon = selector + ' .edui-icon';
+            var image = cfg.image ? safeUrl(cfg.image) : '';
+            var content = cfg.content ? safeValue(cfg.content) : '';
+            var family = cfg.font_family ? safeValue(cfg.font_family) : 'edui-iconfont';
+            var css = cfg.css ? safeValue(cfg.css) : '';
+
+            if (image !== '') {
+                rules.push(icon + '{background:url("' + image + '") no-repeat center;background-size:contain;}');
+                rules.push(before + '{content:none !important;}');
+            } else if (content !== '') {
+                rules.push(before + '{content:"' + content + '" !important;font-family:"' + family + '" !important;}');
+            }
+
+            if (css !== '') {
+                rules.push(icon + '{' + css + '}');
+            }
+
+            if (cfg.title || cfg.label) {
+                var nodes = document.querySelectorAll(selector + ' .edui-body');
+                for (var j = 0; j < nodes.length; j++) {
+                    if (cfg.title) {
+                        nodes[j].setAttribute('title', safeValue(cfg.title));
+                    }
+                    if (cfg.label) {
+                        var label = nodes[j].querySelector('.edui-label');
+                        if (label) {
+                            label.textContent = safeValue(cfg.label);
+                        }
+                    }
+                }
+            }
+        }
+
+        if (rules.length === 0) {
+            return;
+        }
+
+        var style = document.getElementById('ueditor-custom-icon-style');
+        if (!style) {
+            style = document.createElement('style');
+            style.id = 'ueditor-custom-icon-style';
+            document.head.appendChild(style);
+        }
+        style.textContent = rules.join('\n');
+    }
+
+    var original = UE.getEditor;
+    UE.getEditor = function () {
+        var editor = original.apply(this, arguments);
+        var callback = function () {
+            applyIcons(editor);
+        };
+
+        if (typeof editor.addListener === 'function') {
+            editor.addListener('ready', callback);
+            editor.addListener('serverConfigLoaded', callback);
+        }
+        callback();
+
+        return editor;
+    };
 
     UE.registerUI('filecloud', function (editor, uiName) {
         var button = new UE.ui.Button({
@@ -41,20 +129,19 @@
                 : 0.8;
 
             var layer = global.layer || (global.layui && global.layui.layer);
-            if (url !== '' && /^(https?:\/\/|\/)/i.test(url)
-                && layer && typeof layer.open === 'function') {
-                layer.open({
-                    type: 2,
-                    title: title,
-                    shadeClose: shadeClose,
-                    shade: shade,
-                    area: area,
-                    content: url
-                });
+            if (url === '' || !/^(https?:\/\/|\/)/i.test(url)
+                || !layer || typeof layer.open !== 'function') {
                 return;
             }
 
-            editor.fireEvent('filecloud');
+            layer.open({
+                type: 2,
+                title: title,
+                shadeClose: shadeClose,
+                shade: shade,
+                area: area,
+                content: url
+            });
         });
 
         return button;

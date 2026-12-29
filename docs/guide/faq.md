@@ -10,7 +10,7 @@ ThinkPHP 通过 `extra.think.config` 在安装时复制 `config/ueditor.php`；�
 
 ## 配置修改未生效
 
-已在运行中的 PHP 进程（如 Swoole）可能需要重启才能重新读取 `config/ueditor.php`。应用若做配置合并，嵌套关联数组逐键合并，列表型配置（如 `allow_exts`）整体替换，不是追加。
+已在运行中的 PHP 进程（如 Swoole）可能需要重启才能重新读取 `config/ueditor.php`。应用若做配置合并，嵌套关联数组逐键合并，列表型配置（如 `toolbars`、`aiFunctions`）整体替换，不是追加。
 
 ## 前端样式异常
 

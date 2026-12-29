@@ -15,7 +15,7 @@ var ue = UE.getEditor('editor', {
 </script>
 ```
 
-`loadConfigFromServer` 为 `true` 时，前端会请求 `serverUrl?action=config` 获取上传配置，再按配置中的 action 名称与字段名发起上传。本包只提供 `config/ueditor.php`，接口实现由应用自行完成（可参照 `examples/` 独立项目）。
+`config/ueditor.php` 可在 `ueditor.config.js` 之后、`ueditor.all.js` 之前以 `window.UEDITOR_CONFIG = Object.assign(window.UEDITOR_CONFIG || {}, <?= json_encode($config) ?>);` 注入，使 `toolbars`、`toolbarShows`、`toolbarIcons`、`fileCloud` 等由 PHP 配置统一控制。`loadConfigFromServer` 为 `true` 时，前端还会请求 `serverUrl?action=config` 获取上传 action 与动态显隐配置。本包只提供 `config/ueditor.php`，接口实现由应用自行完成（可参照 `examples/` 独立项目）。
 
 ## 工具栏与右键菜单
 
@@ -35,7 +35,7 @@ var ue = UE.getEditor('editor', {
 });
 ```
 
-自定义按钮脚本与图标运行时由宿主页面自行实现，后端只提供 `toolbarIcons` 与 `fileCloud` 配置。
+自定义按钮脚本与图标运行时由宿主页面自行实现（示例项目合并为单个 `ueditor-buttons.js`），后端只提供 `toolbarIcons` 与 `fileCloud` 配置。
 
 ## 浏览器缓存
 

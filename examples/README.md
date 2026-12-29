@@ -17,10 +17,10 @@
 | 文件 | 说明 |
 | --- | --- |
 | `app/controller/UeditorController.php` | 统一入口，处理 `config` 与全部上传/列表/抓取 action |
-| `app/common/ueditor/*.php` | 配置、上传校验、本地存储、涂鸦、远程抓取与响应适配 |
-| `config/ueditor.php` | 上传、鉴权与前端下发配置 |
-| `route/ueditor.php` | 注册 `/ueditor/server` 路由并绑定中间件 |
-| `public/component/ueditor/` | UEditor Plus 4.5.0 `dist` 静态资源与自定义按钮/图标脚本 |
+| `app/common/ueditor/*.php` | 服务端默认配置、`LocalStorage` 存储与列表、远程抓取与响应适配；服务端 action / 存储默认值在 `Config::serverDefaults()` |
+| `config/ueditor.php` | 与根包一致的 UEditor Plus 4.5.0 `UEDITOR_CONFIG` 前端配置 |
+| `route/ueditor.php` | 按 `serverUrl` 注册接口路由，可选 `middleware` 配置 |
+| `public/component/ueditor/` | UEditor Plus 4.5.0 `dist` 静态资源与单文件自定义插件 `ueditor-buttons.js` |
 | `public/component/layui/` | layui 2.14.0 框架，供演示页调用 `layer.open` |
 | `public/ueditor-demo.html` | 编辑器接入演示页 |
 | `preview-router.php` | 仅用于本地 `php -S` 预览，勿用于生产 |
@@ -39,7 +39,7 @@ php -S 127.0.0.1:8100 preview-router.php
 
 - 文件上传与涂鸦调用 `Initearth\ThinkUploader\Uploader::uploadResult()`，动态声明 `filesystem.disks.ueditor`（`type => initearth`），将 `max_size`/`allow_exts` 映射为 `fileSize`/`fileExt` 规则，写入 `ueditor/{type}/{date}` 目录
 - 响应由 `initearth/think-response` 构建，经 `UeditorFormatter` 与 `Responder` 适配为 UEditor 顶层 JSON/JSONP，保留回调白名单与 `X-Content-Type-Options: nosniff`
-- 静态资源位于 `public/component/ueditor`，layui 位于 `public/component/layui`；演示页加载 layui 后暴露 `window.layer`，自定义 `filecloud` 按钮调用 `layer.open` 打开 `fileCloud.url`（主 Composer 包不引入 layui）
+- 静态资源位于 `public/component/ueditor`，layui 位于 `public/component/layui`；演示页加载 layui 后暴露 `window.layer`，`/ueditor/config.js` 将 `config/ueditor.php` 合并进 `window.UEDITOR_CONFIG`，单文件插件 `ueditor-buttons.js` 负责图标与 `filecloud` 按钮并调用 `layer.open` 打开 `fileCloud.url`（主 Composer 包不引入 layui）
 
 ## 安全说明
 

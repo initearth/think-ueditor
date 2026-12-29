@@ -5,10 +5,10 @@ declare(strict_types=1);
 namespace app\common\ueditor;
 
 use finfo;
+use FilesystemIterator;
 use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
 use RuntimeException;
-use FilesystemIterator;
 
 final class LocalStorage
 {
@@ -30,6 +30,7 @@ final class LocalStorage
     ];
 
     private const MAX_SCAN_FILES = 5000;
+    private const MAX_LIST_SIZE = 100;
 
     public function __construct(private readonly Config $config)
     {
@@ -166,6 +167,8 @@ final class LocalStorage
     /** @return array<string, mixed> */
     public function listFiles(string $type, int $start, int $size): array
     {
+        $start = max(0, $start);
+        $size = min(max(1, $size), self::MAX_LIST_SIZE);
         $conf = (array) $this->config->get('manager.' . $type, []);
         $allow = self::normalizeExts((array) ($conf['allow_exts'] ?? []));
         $root = rtrim($this->config->storageRoot(), '/\\');

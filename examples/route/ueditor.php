@@ -5,9 +5,9 @@ declare(strict_types=1);
 use app\controller\UeditorController;
 use think\facade\Route;
 
-$path = config('ueditor.route', '');
+$path = (string) config('ueditor.serverUrl', '');
 
-if (is_string($path) && $path !== '') {
+if ($path !== '') {
     Route::rule($path, UeditorController::class . '@index', 'GET|POST')
         ->middleware((array) config('ueditor.middleware', []));
 }

@@ -11,7 +11,6 @@ use app\common\ueditor\Catcher;
 use app\common\ueditor\Config;
 use app\common\ueditor\LocalStorage;
 use app\common\ueditor\Responder;
-use app\common\ueditor\Uploader;
 use app\controller\UeditorController;
 use Initearth\ThinkResponse\Service as ResponseService;
 use Initearth\ThinkUploader\Service as UploaderService;
@@ -44,7 +43,7 @@ $config = new Config([], $exampleDir);
 $storage = new LocalStorage($config);
 $controller = new UeditorController(
     $config,
-    new Uploader($config, $storage),
+    $storage,
     new Catcher($config, $storage),
     $app->make(Responder::class)
 );

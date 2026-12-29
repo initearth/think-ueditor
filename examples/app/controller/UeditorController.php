@@ -7,8 +7,8 @@ namespace app\controller;
 use app\common\ueditor\Action;
 use app\common\ueditor\Catcher;
 use app\common\ueditor\Config;
+use app\common\ueditor\LocalStorage;
 use app\common\ueditor\UploadFile;
-use app\common\ueditor\Uploader;
 use Initearth\ThinkUploader\Filesystem as ThinkFilesystem;
 use Initearth\ThinkUploader\Uploader as ThinkUploader;
 use Initearth\ThinkUploader\Value\UploadResult;
@@ -25,7 +25,7 @@ final class UeditorController
 
     public function __construct(
         private readonly Config $config,
-        private readonly Uploader $uploader,
+        private readonly LocalStorage $storage,
         private readonly Catcher $catcher,
         private readonly Responder $responder,
     ) {
@@ -197,7 +197,7 @@ final class UeditorController
         $start = max(0, (int) $request->param('start', 0));
         $size = (int) $request->param('size', $this->config->get('manager.' . $type . '.list_size', 20));
 
-        return $this->uploader->lists($type, $start, $size);
+        return $this->storage->listFiles($type, $start, $size);
     }
 
     /**
