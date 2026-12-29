@@ -1,7 +1,6 @@
 <?php
 
 // 前端配置接口配置：仅用于向 UEditor Plus 下发 config，本包不处理上传请求。
-// 上传接口示例见 examples/ 目录。
 
 return [
     // 是否启用配置接口，关闭后返回“UEditor 接口已关闭”
@@ -13,7 +12,7 @@ return [
     // 接口路由中间件，例如 [\app\middleware\AdminAuth::class]，留空表示不鉴权
     'middleware' => [],
 
-    // 图片上传前端配置（实际上传由应用实现，参见 examples/）
+    // 图片上传前端配置（实际上传由应用自行实现）
     'image' => [
         'action' => 'uploadimage',
         'field' => 'upfile',

@@ -1,21 +1,21 @@
 # 常见问题
 
-## 上传返回“未找到上传文件”
+## 配置接口返回“UEditor 接口已关闭”
 
-检查前端使用的字段名是否与 `config/ueditor.php` 中对应类型的 `field` 一致（默认 `upfile`）。后端严格按配置的字段名读取，不再回退到其他字段名。
-
-## 上传被 PHP 自身大小限制拦截
-
-若 `upload_max_filesize` 或 `post_max_size` 小于配置中的 `max_size`，ThinkPHP 会抛出上传异常。后端会将其统一转换为 `{"state":"服务器处理失败"}`。请同步调大 `php.ini` 中的限制。
-
-## 远程图片抓取失败并提示“禁止抓取内网地址”
-
-抓取仅允许公网 HTTP/HTTPS 地址，且重定向每一跳都会重新校验 IP。若图片来自内网或本机（如 `127.0.0.1`、`localhost`、私网段），会被拒绝；开发环境请使用本地上传而非远程抓取。
+检查应用 `config/ueditor.php` 的 `enable` 是否为 `true`。安装时配置文件已存在则不会被覆盖，请手动确认当前生效的配置。
 
 ## 配置修改未生效
 
-示例配置会与 `examples/config/ueditor.php` 中的默认配置递归合并，但已在运行中的 PHP 进程（如 Swoole）可能需要重启才能重新读取 `config/ueditor.php`。列表型配置（如 `allow_exts`）会整体替换，不是追加。
+配置会与包内默认配置递归合并，但已在运行中的 PHP 进程（如 Swoole）可能需要重启才能重新读取 `config/ueditor.php`。列表型配置（如 `allow_exts`）会整体替换，不是追加。
 
-## 升级后前端样式异常
+## JSONP 请求返回普通 JSON
 
-前端静态资源由应用自行维护，请确认已完整替换 `public/component/ueditor/` 中的文件，并在浏览器中强制刷新或更新 URL 中的 `?v=` 参数。
+仅当 `callback` 参数匹配 `[A-Za-z_$][A-Za-z0-9_$]{0,63}` 时才返回 JSONP，例如 UEditor Plus 使用的 `bd__editor__*` 回调；其他值一律按普通 JSON 返回，并附带 `X-Content-Type-Options: nosniff`。
+
+## 前端样式异常
+
+前端静态资源由应用自行维护，请确认已完整放入 `public/component/ueditor/`，并在浏览器中强制刷新或更新 URL 中的 `?v=` 参数。
+
+## 上传请求返回配置而不是上传结果
+
+本包只响应 `action=config`，不处理上传、列表或远程抓取请求。请由应用自行实现对应的上传接口，并将前端 `serverUrl` 指向该接口；若需从同一地址按 action 分发，请在应用中覆盖 `/ueditor/server` 路由。

@@ -33,7 +33,6 @@ export default defineConfig({
 
     nav: [
       { text: '指南', link: '/guide/' },
-      { text: 'API', link: '/api/server' },
       { text: 'GitHub', link: repoUrl },
     ],
 
@@ -45,22 +44,7 @@ export default defineConfig({
           { text: '安装', link: '/guide/installation' },
           { text: '配置接口', link: '/guide/configuration' },
           { text: '前端接入', link: '/guide/frontend' },
-        ],
-      },
-      {
-        text: '上传接口示例',
-        items: [
-          { text: '接入与配置', link: '/guide/example-upload' },
-          { text: '鉴权与自定义上传', link: '/guide/auth' },
-          { text: '安全检查', link: '/guide/security' },
           { text: '常见问题', link: '/guide/faq' },
-        ],
-      },
-      {
-        text: '示例 API 参考',
-        items: [
-          { text: '后端接口', link: '/api/server' },
-          { text: 'PHP 类与枚举', link: '/api/classes' },
         ],
       },
     ],

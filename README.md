@@ -1,6 +1,6 @@
 # think-ueditor
 
-UEditor Plus 的 ThinkPHP 8 配置接口包。仅提供一个 `action=config` 配置接口，不内置前端静态资源、不提供上传接口；上传后端以可复制的原生实现示例提供在 `examples/` 目录。
+UEditor Plus 的 ThinkPHP 8 配置接口包。仅提供一个 `action=config` 配置接口，不内置前端静态资源，也不处理上传请求。
 
 [在线文档](https://initearth.github.io/think-ueditor/) · [GitHub](https://github.com/initearth/think-ueditor)
 
@@ -39,7 +39,7 @@ var ue = UE.getEditor('editor', {
 </script>
 ```
 
-`loadConfigFromServer` 为 true 时，前端会请求 `serverUrl?action=config` 获取上传配置，再按配置中的 action 名称发起上传。
+`loadConfigFromServer` 为 true 时，前端会请求 `serverUrl?action=config` 获取上传配置。上传、列表与远程抓取接口由应用自行实现。
 
 ## 配置接口
 
@@ -57,26 +57,6 @@ var ue = UE.getEditor('editor', {
 
 响应为 UEditor Plus 原生顶层 JSON，附加 `X-Content-Type-Options: nosniff`；跨域请求携带合法 `callback` 时返回 JSONP（仅允许 `[A-Za-z_$][A-Za-z0-9_$]{0,63}`）。嵌套配置递归合并，列表型配置整体替换。
 
-## 上传接口示例
-
-`examples/` 目录提供一套仅依赖 `topthink/framework` 的 ThinkPHP 8 上传接口参考实现，包含控制器、原生 `app/common/ueditor/` 支持类、配置、路由与演示页面。按 `examples/README.md` 的映射表复制到应用中覆盖 `/ueditor/server` 即可使用。
-
-支持的 action：
-
-| action | 说明 |
-| --- | --- |
-| `config` | 返回完整前端配置 |
-| `uploadimage` | 图片上传 |
-| `uploadscrawl` | 涂鸦上传，支持文件与 base64 |
-| `uploadvideo` | 视频上传 |
-| `uploadaudio` | 音频上传 |
-| `uploadfile` | 附件上传 |
-| `listimage` | 图片列表，参数 `start`、`size` |
-| `listfile` | 文件列表，参数 `start`、`size` |
-| `catchimage` | 远程图片抓取，参数 `source[]`，默认关闭 |
-
-示例接口包含扩展名白名单、服务端 MIME 与图片头校验、随机文件名、目录越界校验、`auth` 鉴权回调、JSONP 白名单与 SSRF 安全的远程抓取；可通过 `upload_handler` 接入 OSS、COS、七牛等云存储。详见 `examples/README.md`。
-
 ## 开发检查
 
 ```bash
@@ -84,7 +64,7 @@ composer install
 composer check
 ```
 
-`composer check` 依次执行 `composer validate --strict`、PHPUnit 测试与 PHPStan（level 8）静态分析，覆盖配置接口与 `examples/` 中的上传实现。
+`composer check` 依次执行 `composer validate --strict`、PHPUnit 测试与 PHPStan（level 8）静态分析。
 
 ## 许可证
 
