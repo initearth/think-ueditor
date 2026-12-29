@@ -25,6 +25,21 @@
 - 跨域请求携带合法 `callback` 时返回 `callback(...);` 与 `application/javascript; charset=utf-8`
 - 回调仅允许 `[A-Za-z_$][A-Za-z0-9_$]{0,63}`，兼容 UEditor Plus 的 `bd__editor__*` 回调
 
+## 独立图标配置
+
+工具栏图标在 `config/ueditor-icons.php` 中单独配置，安装时复制到应用 `config/ueditor-icons.php`，由配置接口以 `toolbarIcons` 字段下发。键为按钮名，支持 `title`、`label`、`content`（iconfont 码点）、`font_family`、`image` 与 `css`；既可为内置按钮覆盖图标，也可为通过 `UE.registerUI` 注册的自定义按钮提供图标：
+
+```php
+return [
+    'insertsignature' => [
+        'title' => '插入签名',
+        'content' => '\\e9b0',
+    ],
+];
+```
+
+`ueditor:publish` 同时发布包内 `resources/custom/ueditor-icons.js` 到 `public/component/ueditor/ueditor-icons.js`，在 `ueditor.all.js` 之后引入即可自动应用图标样式。该脚本与配置位于上游产物目录之外，不会被 `sync-ueditor.yml` 覆盖，也不会被 `--force` 清理。
+
 ## 配置合并
 
 嵌套关联数组递归合并，列表（如 `allow_exts`）整体替换。例如只修改 `manager.image.list_size` 不会影响 `manager.file`：

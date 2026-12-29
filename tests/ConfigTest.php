@@ -49,6 +49,14 @@ class ConfigTest extends TestCase
         self::assertTrue($build['toolbarShows']->ai);
     }
 
+    public function testToolbarIconsAreExposed(): void
+    {
+        $build = (new Config(['toolbar_icons' => ['insertsignature' => ['title' => '插入签名']]]))->build();
+
+        self::assertInstanceOf(\stdClass::class, $build['toolbarIcons']);
+        self::assertSame('插入签名', $build['toolbarIcons']->insertsignature['title']);
+    }
+
     public function testDisabledState(): void
     {
         self::assertFalse((new Config(['enable' => false]))->isEnabled());

@@ -24,6 +24,7 @@ final class Publish extends Command
     protected function handle(): void
     {
         $source = dirname(__DIR__, 2) . '/resources/assets/ueditor';
+        $custom = dirname(__DIR__, 2) . '/resources/custom';
         $target = rtrim((string) ($this->input->getOption('target') ?: $this->app->getRootPath() . 'public/component/ueditor'), '/\\');
 
         if ($target === '' || preg_match('/^[a-zA-Z]:$/', $target) === 1) {
@@ -42,7 +43,10 @@ final class Publish extends Command
 
         try {
             $count = $this->copyDir($source, $target, $force);
-            $pruned = $force ? $this->prune($source, $target) : 0;
+            if (is_dir($custom)) {
+                $count += $this->copyDir($custom, $target, $force);
+            }
+            $pruned = $force ? $this->prune([$source, $custom], $target) : 0;
         } catch (RuntimeException $e) {
             $this->output->error($e->getMessage());
 
@@ -97,9 +101,15 @@ final class Publish extends Command
         return $count;
     }
 
-    private function prune(string $src, string $dst): int
+    /** @param list<string> $sources */
+    private function prune(array $sources, string $dst): int
     {
-        $keep = $this->collectFiles($src, '');
+        $keep = [];
+        foreach ($sources as $src) {
+            if (is_dir($src)) {
+                $keep = array_merge($keep, $this->collectFiles($src, ''));
+            }
+        }
         $removed = 0;
         $iterator = new RecursiveIteratorIterator(
             new RecursiveDirectoryIterator($dst, FilesystemIterator::SKIP_DOTS),

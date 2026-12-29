@@ -23,6 +23,7 @@ use think\Request;
 $exampleDir = __DIR__;
 $rootDir = dirname($exampleDir);
 $assetDir = $rootDir . '/resources/assets/ueditor';
+$customDir = $rootDir . '/resources/custom';
 $storageDir = $exampleDir . '/public/storage';
 
 require_once $rootDir . '/vendor/autoload.php';
@@ -39,6 +40,7 @@ $config = new Config([
         'root' => $storageDir,
         'url' => '/storage',
     ],
+    'toolbar_icons' => require $rootDir . '/config/ueditor-icons.php',
 ], $exampleDir);
 
 $app = new App($rootDir);
@@ -119,7 +121,12 @@ if ($path === '/' || $path === '/ueditor-demo.html') {
 }
 
 if (str_starts_with($path, '/component/ueditor/')) {
-    return $serveFile($assetDir, substr($path, strlen('/component/ueditor/')));
+    $relative = substr($path, strlen('/component/ueditor/'));
+    if ($relative === 'ueditor-icons.js') {
+        return $serveFile($customDir, $relative);
+    }
+
+    return $serveFile($assetDir, $relative);
 }
 
 if (str_starts_with($path, '/storage/')) {

@@ -29,6 +29,7 @@ class PublishTest extends TestCase
         self::assertGreaterThan(0, $total);
         self::assertStringContainsString("{$total} 个文件", $first);
         self::assertFileExists($target . '/ueditor.config.js');
+        self::assertFileExists($target . '/ueditor-icons.js');
 
         $second = $this->runPublish(['--target' => $target]);
         self::assertStringContainsString('（0 个文件）', $second);
@@ -40,6 +41,7 @@ class PublishTest extends TestCase
         self::assertStringContainsString("{$total} 个文件，清理 1 个过期文件", $forced);
         self::assertFileDoesNotExist($target . '/stale_dir/old.js');
         self::assertDirectoryDoesNotExist($target . '/stale_dir');
+        self::assertFileExists($target . '/ueditor-icons.js');
     }
 
     /** @param array<string, string|bool> $args */

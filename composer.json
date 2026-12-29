@@ -72,7 +72,8 @@
                 "Initearth\\ThinkUeditor\\Service"
             ],
             "config": {
-                "ueditor": "config/ueditor.php"
+                "ueditor": "config/ueditor.php",
+                "ueditor_icons": "config/ueditor-icons.php"
             }
         }
     },
