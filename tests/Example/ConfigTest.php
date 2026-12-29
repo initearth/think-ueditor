@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Initearth\ThinkUeditor\Tests;
+namespace Initearth\ThinkUeditor\Tests\Example;
 
-use Initearth\ThinkUeditor\Support\Action;
-use Initearth\ThinkUeditor\Support\Config;
+use app\common\ueditor\Action;
+use app\common\ueditor\Config;
 
-class ConfigTest extends TestCase
+class ConfigTest extends ExampleTestCase
 {
     public function testDefaultsAndActionResolution(): void
     {

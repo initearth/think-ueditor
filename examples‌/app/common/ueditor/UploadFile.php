@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Initearth\ThinkUeditor\Support;
+namespace app\common\ueditor;
 
 use finfo;
 use think\file\UploadedFile;

@@ -4,29 +4,31 @@ declare(strict_types=1);
 
 namespace Initearth\ThinkUeditor\Tests;
 
-use Initearth\ThinkUeditor\Controller\Server;
+use Initearth\ThinkUeditor\Command\Publish;
 use Initearth\ThinkUeditor\Service;
-use Initearth\ThinkUeditor\Support\Catcher;
-use Initearth\ThinkUeditor\Support\Config;
-use Initearth\ThinkUeditor\Support\LocalStorage;
-use Initearth\ThinkUeditor\Support\Uploader;
+use ReflectionClass;
+use ReflectionProperty;
+use think\Console;
 
 class ServiceTest extends TestCase
 {
-    public function testContainerResolvesAllDependencies(): void
+    public function testServiceRegistersPublishCommand(): void
     {
-        config(['ueditor' => ['storage' => ['root' => $this->tempDir, 'url' => '']]]);
+        Console::flushStartCallbacks();
 
         $service = new Service(app());
-        $service->register();
+        $service->boot();
 
-        self::assertSame($this->tempDir, app()->make(Config::class)->storageRoot());
-        self::assertInstanceOf(LocalStorage::class, app()->make(LocalStorage::class));
-        self::assertInstanceOf(Uploader::class, app()->make(Uploader::class));
-        self::assertInstanceOf(Catcher::class, app()->make(Catcher::class));
-        self::assertInstanceOf(Server::class, app()->make(Server::class));
+        $callbacks = (new ReflectionProperty(Console::class, 'startCallbacks'))->getValue();
+        self::assertCount(1, $callbacks);
 
-        app()->delete(Config::class);
-        app()->delete(Server::class);
+        $console = (new ReflectionClass(Console::class))->newInstanceWithoutConstructor();
+        (new ReflectionProperty(Console::class, 'app'))->setValue($console, app());
+        $callbacks[0]($console);
+
+        $commands = (new ReflectionProperty(Console::class, 'commands'))->getValue($console);
+        self::assertInstanceOf(Publish::class, $commands['ueditor:publish']);
+
+        Console::flushStartCallbacks();
     }
 }

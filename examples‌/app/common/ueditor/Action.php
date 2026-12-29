@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Initearth\ThinkUeditor\Support;
+namespace app\common\ueditor;
 
 enum Action: string
 {

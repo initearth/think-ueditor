@@ -14,7 +14,7 @@
 
 ## 配置修改未生效
 
-配置会与包内默认配置递归合并，但已在运行中的 PHP 进程（如 Swoole）可能需要重启才能重新读取 `config/ueditor.php`。列表型配置（如 `allow_exts`）会整体替换，不是追加。
+示例配置会与 `examples/config/ueditor.php` 中的默认配置递归合并，但已在运行中的 PHP 进程（如 Swoole）可能需要重启才能重新读取 `config/ueditor.php`。列表型配置（如 `allow_exts`）会整体替换，不是追加。
 
 ## 升级后前端样式异常
 

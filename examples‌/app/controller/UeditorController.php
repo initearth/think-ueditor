@@ -2,20 +2,20 @@
 
 declare(strict_types=1);
 
-namespace Initearth\ThinkUeditor\Controller;
+namespace app\controller;
 
-use Initearth\ThinkUeditor\Support\Action;
-use Initearth\ThinkUeditor\Support\Catcher;
-use Initearth\ThinkUeditor\Support\Config;
-use Initearth\ThinkUeditor\Support\UploadFile;
-use Initearth\ThinkUeditor\Support\Uploader;
+use app\common\ueditor\Action;
+use app\common\ueditor\Catcher;
+use app\common\ueditor\Config;
+use app\common\ueditor\UploadFile;
+use app\common\ueditor\Uploader;
 use JsonException;
 use think\file\UploadedFile;
 use think\Request;
 use think\Response;
 use Throwable;
 
-final class Server
+final class UeditorController
 {
     public function __construct(
         private readonly Config $config,

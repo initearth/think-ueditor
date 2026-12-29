@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Initearth\ThinkUeditor\Support;
+namespace app\common\ueditor;
 
 final class Config
 {
@@ -15,7 +15,7 @@ final class Config
     /** @param array<string, mixed> $userConfig */
     public function __construct(array $userConfig = [], private readonly ?string $rootPath = null)
     {
-        $default = require dirname(__DIR__, 2) . '/config/ueditor.php';
+        $default = require dirname(__DIR__, 3) . '/config/ueditor.php';
         $this->values = self::mergeRecursive($default, $userConfig);
         $this->actions = [
             'config' => Action::Config,

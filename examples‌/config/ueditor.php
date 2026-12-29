@@ -1,5 +1,7 @@
 <?php
 
+// 示例配置：将本文件复制到 ThinkPHP 应用的 config/ueditor.php 后按需调整。
+
 return [
     // 是否启用 UEditor 后端接口，关闭后所有请求直接返回“接口已关闭”
     'enable' => true,
@@ -15,7 +17,7 @@ return [
     // 未登录用户禁止访问时，可配置为 [\app\common\UeditorAuth::class, 'check']
     'auth' => null,
 
-    // 自定义上传处理器，签名 function (\Initearth\ThinkUeditor\Support\UploadFile $file): array
+    // 自定义上传处理器，签名 function (\app\common\ueditor\UploadFile $file): array
     // 返回 UEditor 标准响应数组（至少包含 state 与 url），用于接入 OSS、COS、七牛等云存储
     // 文件与 base64 涂鸦统一走此处理器；配置后本地存储逻辑不再执行
     'upload_handler' => null,

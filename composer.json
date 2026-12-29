@@ -10,7 +10,7 @@
             "role": "Developer"
         }
     ],
-    "description": "UEditor Plus 的 ThinkPHP 8 集成包，内置前端静态资源与后端上传接口",
+    "description": "UEditor Plus 的 ThinkPHP 8 静态资源集成包，内置前端产物与发布命令",
     "type": "library",
     "license": "Apache-2.0",
     "keywords": [
@@ -59,10 +59,7 @@
         "think": {
             "services": [
                 "Initearth\\ThinkUeditor\\Service"
-            ],
-            "config": {
-                "ueditor": "config/ueditor.php"
-            }
+            ]
         }
     },
     "config": {

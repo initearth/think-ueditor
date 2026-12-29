@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Initearth\ThinkUeditor\Tests;
+namespace Initearth\ThinkUeditor\Tests\Example;
 
-use Initearth\ThinkUeditor\Support\UploadFile;
+use app\common\ueditor\UploadFile;
 
-class UploaderTest extends TestCase
+class UploaderTest extends ExampleTestCase
 {
     public function testValidImageUpload(): void
     {

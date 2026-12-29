@@ -14,5 +14,18 @@ Container::setInstance($app);
 $app->instance('app', $app);
 
 $config = new Config(dirname(__DIR__));
-$config->set(['ueditor' => require dirname(__DIR__) . '/config/ueditor.php']);
 $app->instance('config', $config);
+
+$examples = glob(dirname(__DIR__) . '/examples*/app');
+
+if (is_array($examples)) {
+    foreach ($examples as $dir) {
+        foreach (glob($dir . '/common/ueditor/*.php') ?: [] as $file) {
+            require_once $file;
+        }
+
+        foreach (glob($dir . '/controller/*Controller.php') ?: [] as $file) {
+            require_once $file;
+        }
+    }
+}

@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Initearth\ThinkUeditor\Tests;
+namespace Initearth\ThinkUeditor\Tests\Example;
 
-use Initearth\ThinkUeditor\Support\Catcher;
-use Initearth\ThinkUeditor\Support\Config;
-use Initearth\ThinkUeditor\Support\LocalStorage;
+use app\common\ueditor\Catcher;
+use app\common\ueditor\Config;
+use app\common\ueditor\LocalStorage;
 
-final class CatcherTest extends TestCase
+final class CatcherTest extends ExampleTestCase
 {
     public function testDisabledByDefault(): void
     {

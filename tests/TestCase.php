@@ -4,11 +4,6 @@ declare(strict_types=1);
 
 namespace Initearth\ThinkUeditor\Tests;
 
-use Initearth\ThinkUeditor\Controller\Server;
-use Initearth\ThinkUeditor\Support\Catcher;
-use Initearth\ThinkUeditor\Support\Config;
-use Initearth\ThinkUeditor\Support\LocalStorage;
-use Initearth\ThinkUeditor\Support\Uploader;
 use PHPUnit\Framework\TestCase as BaseTestCase;
 use think\file\UploadedFile;
 use think\Request;
@@ -29,34 +24,6 @@ abstract class TestCase extends BaseTestCase
     {
         $this->removeDir($this->tempDir);
         parent::tearDown();
-    }
-
-    /** @param array<string, mixed> $user */
-    protected function makeConfig(array $user = []): Config
-    {
-        $user['storage'] = ['root' => $this->tempDir, 'url' => '', ...(array) ($user['storage'] ?? [])];
-
-        return new Config($user, $this->tempDir);
-    }
-
-    /**
-     * @param array<string, mixed> $user
-     * @return array{Config, LocalStorage, Uploader, Catcher}
-     */
-    protected function makeServices(array $user = []): array
-    {
-        $config = $this->makeConfig($user);
-        $storage = new LocalStorage($config);
-
-        return [$config, $storage, new Uploader($config, $storage), new Catcher($config, $storage)];
-    }
-
-    /** @param array<string, mixed> $user */
-    protected function makeServer(array $user = []): Server
-    {
-        [$config, , $uploader, $catcher] = $this->makeServices($user);
-
-        return new Server($config, $uploader, $catcher);
     }
 
     /**

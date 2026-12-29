@@ -11,7 +11,7 @@ export default defineConfig({
   base,
   lang: 'zh-CN',
   title: 'think-ueditor',
-  description: 'UEditor Plus 的 ThinkPHP 8 集成包，内置前端静态资源与后端上传接口',
+  description: 'UEditor Plus 的 ThinkPHP 8 静态资源集成包，内置前端产物与发布命令',
   cleanUrls: true,
   lastUpdated: false,
   ignoreDeadLinks: false,
@@ -24,7 +24,7 @@ export default defineConfig({
     ['meta', { property: 'og:title', content: 'think-ueditor' }],
     ['meta', {
       property: 'og:description',
-      content: 'UEditor Plus 的 ThinkPHP 8 集成包，内置前端静态资源与后端上传接口',
+      content: 'UEditor Plus 的 ThinkPHP 8 静态资源集成包，内置前端产物与发布命令',
     }],
   ],
 
@@ -43,21 +43,20 @@ export default defineConfig({
         items: [
           { text: '简介', link: '/guide/' },
           { text: '安装与发布', link: '/guide/installation' },
-          { text: '配置', link: '/guide/configuration' },
           { text: '前端接入', link: '/guide/frontend' },
         ],
       },
       {
-        text: '进阶',
+        text: '上传接口示例',
         items: [
-          { text: '鉴权', link: '/guide/auth' },
-          { text: '自定义上传', link: '/guide/custom-upload' },
+          { text: '接入与配置', link: '/guide/example-upload' },
+          { text: '鉴权与自定义上传', link: '/guide/auth' },
           { text: '安全检查', link: '/guide/security' },
           { text: '常见问题', link: '/guide/faq' },
         ],
       },
       {
-        text: 'API 参考',
+        text: '示例 API 参考',
         items: [
           { text: '后端接口', link: '/api/server' },
           { text: 'PHP 类与枚举', link: '/api/classes' },

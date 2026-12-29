@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Initearth\ThinkUeditor\Tests;
+namespace Initearth\ThinkUeditor\Tests\Example;
 
-class ServerTest extends TestCase
+class ServerTest extends ExampleTestCase
 {
     public function testConfigActionReturnsFrontendConfig(): void
     {
