@@ -1,16 +1,23 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Initearth\ThinkUeditor;
 
-use think\Service as BaseService;
 use Initearth\ThinkUeditor\Command\Publish;
 use Initearth\ThinkUeditor\Support\Config;
+use think\Service as BaseService;
 
-class Service extends BaseService
+final class Service extends BaseService
 {
     public function register(): void
     {
-        $this->app->bind('ueditor', Config::class);
+        $app = $this->app;
+
+        $app->bind(Config::class, static fn (): Config => new Config(
+            (array) config('ueditor', []),
+            $app->getRootPath(),
+        ));
     }
 
     public function boot(): void

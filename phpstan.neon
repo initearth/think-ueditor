@@ -1,0 +1,8 @@
+parameters:
+  level: 8
+  paths:
+    - src
+    - tests
+  scanFiles:
+    - vendor/topthink/framework/src/helper.php
+  treatPhpDocTypesAsCertain: true

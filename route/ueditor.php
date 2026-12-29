@@ -1,9 +1,11 @@
 <?php
 
-use think\facade\Route;
-use Initearth\ThinkUeditor\Controller\Server;
+declare(strict_types=1);
 
-$path = config('ueditor.route', '/ueditor/server');
+use Initearth\ThinkUeditor\Controller\Server;
+use think\facade\Route;
+
+$path = config('ueditor.route', '');
 
 if (is_string($path) && $path !== '') {
     Route::rule($path, Server::class . '@index', 'GET|POST')

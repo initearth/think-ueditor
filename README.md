@@ -1,15 +1,12 @@
-## ThinkPHP-PanGu - 盘古ThinkPHP开源索引!
-面向 ThinkPHP 的开源工程索引：组件、框架、服务与发布工具，按能力组织，持续整理。
-仓库地址：**<https://github.com/initearth/ThinkPHP-PanGu/>**
-在线站点：**<https://initearth.github.io/ThinkPHP-PanGu/>**
-
 # think-ueditor
 
 UEditor Plus 的 ThinkPHP 8 集成包，内置前端静态资源与后端上传接口。
 
+[在线文档](https://initearth.github.io/think-ueditor/) · [GitHub](https://github.com/initearth/think-ueditor)
+
 ## 环境要求
 
-- PHP >= 8.0
+- PHP >= 8.3
 - ThinkPHP 8
 - UEditor Plus 前端产物版本 4.5.0（dist-min）
 
@@ -38,7 +35,7 @@ composer update initearth/think-ueditor
 php think ueditor:publish --force
 ```
 
-默认发布到 `public/vendor/ueditor`，可加 `--force` 覆盖已有文件。不要直接修改包内 `resources/assets/ueditor`，自动同步会覆盖。
+默认发布到 `public/vendor/ueditor`，`--force` 覆盖已有文件并清理上游已删除的过期文件，`--target` 指定其他目录。不要直接修改包内 `resources/assets/ueditor`，自动同步会覆盖。
 
 ## 配置
 
@@ -48,13 +45,17 @@ php think ueditor:publish --force
 | --- | --- |
 | `route` | 后端接口地址，默认 `/ueditor/server`，留空则不注册路由 |
 | `middleware` | 接口中间件，用于登录鉴权 |
-| `upload_auth` | 上传授权回调，返回 false 拒绝上传 |
-| `upload_handler` | 自定义上传处理器，用于接入 OSS、COS、七牛 |
+| `auth` | 授权回调，对除 `config` 之外的所有 action 生效，必须返回 `true` 才放行 |
+| `upload_handler` | 自定义上传处理器，统一处理文件与涂鸦，用于接入 OSS、COS、七牛 |
 | `storage.root` | 存储根目录，留空为 `public/storage` |
 | `storage.url` | 资源访问前缀，默认 `/storage` |
 | `image.allow_exts` | 图片允许的扩展名 |
 | `image.max_size` | 图片最大字节数 |
 | `catcher.enable` | 是否开启远程图片抓取，默认关闭 |
+
+嵌套配置会递归合并，只需覆盖需要调整的键，例如只修改 `manager.image.list_size` 不会影响 `manager.file`。
+
+`toolbar_shows` 与 `shortcut_menu_shows` 会通过 `config` 接口下发给前端（`toolbarShows` / `shortcutMenuShows`），用于按按钮名控制显示，例如 `['ai' => true]` 显示 AI 按钮。
 
 业务代码中读取配置：
 
@@ -106,28 +107,28 @@ var ue = UE.getEditor('editor', {
 }
 ```
 
-失败时 `state` 为具体错误信息，HTTP 状态码仍为 200。
+失败时 `state` 为具体错误信息，HTTP 状态码仍为 200。PHP 上传错误、自定义处理器异常与服务端异常均会转换为 UEditor 格式的 `state` 响应，不泄露内部异常信息。
 
 ## 自定义上传
 
 在 `config/ueditor.php` 中配置 `upload_handler`，签名如下：
 
 ```php
-'upload_handler' => function (string $type, \think\file\UploadedFile $file, array $config): array {
-    $url = \app\common\Storage::put($type, $file);
+'upload_handler' => function (\Initearth\ThinkUeditor\Support\UploadFile $file): array {
+    $url = \app\common\Storage::put($file->type, $file->path);
 
     return [
         'state' => 'SUCCESS',
         'url' => $url,
-        'title' => $file->getOriginalName(),
-        'original' => $file->getOriginalName(),
-        'type' => '.' . strtolower($file->getOriginalExtension()),
-        'size' => $file->getSize(),
+        'title' => basename($file->path),
+        'original' => $file->originalName,
+        'type' => $file->extension,
+        'size' => $file->size,
     ];
 },
 ```
 
-返回数组必须包含 `state`，成功时包含 `url`。配置后不再执行本地存储逻辑。
+`UploadFile` 提供 `type`、`originalName`、`extension`、`mimeType`、`size`、`path`（可读临时文件路径）与 `config`（该类型的配置数组）。返回数组必须包含 `state`，成功时包含 `url`。文件上传与 base64 涂鸦均会经过该处理器；配置后不再执行本地存储逻辑。
 
 ## 上传鉴权
 
@@ -139,13 +140,15 @@ var ue = UE.getEditor('editor', {
 ],
 ```
 
-也可以只拦截上传、放行配置请求：
+也可以只拦截业务 action、放行 `config` 请求：
 
 ```php
-'upload_auth' => function (\think\Request $request): bool {
+'auth' => function (\think\Request $request): bool {
     return (bool) session('admin_id');
 },
 ```
+
+回调必须严格返回 `true` 才放行；上传、列表、远程抓取均受此回调保护。
 
 ## 自动同步上游
 
@@ -156,13 +159,23 @@ var ue = UE.getEditor('editor', {
 - 本地适配代码改动但上游未发版时，使用四段式版本，例如 `v4.5.0.1`
 - 浏览器缓存问题：资源目录内含 `version.txt`，前端可在 URL 后追加 `?v=4.5.0`
 
-## 安全建议
+## 安全检查
 
-- 远程抓取默认关闭，开启后仅允许公网 HTTP/HTTPS 地址
-- 上传扩展名使用白名单，禁止 `php`、`phtml` 等可执行类型
-- 上传文件名随机化，避免覆盖与路径猜测
-- 生产环境为接口配置登录鉴权中间件
+- 远程抓取默认关闭；开启后仅允许公网 HTTP/HTTPS 地址，逐跳校验重定向、固定已校验 IP、限制响应体积并校验图片内容
+- 上传扩展名使用白名单，图片与涂鸦额外校验服务端 MIME 与图片头，禁止 `php`、`phtml` 等可执行类型
+- 上传文件名随机化，目录通过 `realpath` 校验，避免覆盖、路径穿越与路径猜测
+- 文件列表 `start` / `size` 做边界限制，单次最多返回 100 条，最多扫描 5000 个文件
+- 生产环境为接口配置登录鉴权中间件或 `auth` 回调
 - 确保 `public/storage` 不解析 PHP，Web 服务器应关闭该目录的脚本执行
+
+## 开发检查
+
+```bash
+composer install
+composer check
+```
+
+`composer check` 依次执行 `composer validate --strict`、PHPUnit 测试与 PHPStan（level 8）静态分析。
 
 ## 许可证
 

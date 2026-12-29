@@ -10,13 +10,14 @@ return [
     // 接口路由中间件，例如 [\app\middleware\AdminAuth::class]，留空表示不鉴权
     'middleware' => [],
 
-    // 上传授权回调，签名 function (\think\Request $request): bool，返回 false 拒绝上传
-    // 未登录用户禁止上传时，可配置为 [\app\common\UeditorAuth::class, 'check']
-    'upload_auth' => null,
+    // 授权回调，签名 function (\think\Request $request): bool，必须返回 true 才允许访问
+    // 应用于除 config 之外的所有 action（上传、列表、远程抓取）
+    // 未登录用户禁止访问时，可配置为 [\app\common\UeditorAuth::class, 'check']
+    'auth' => null,
 
-    // 自定义上传处理器，签名 function (string $type, \think\file\UploadedFile $file, array $config): array
+    // 自定义上传处理器，签名 function (\Initearth\ThinkUeditor\Support\UploadFile $file): array
     // 返回 UEditor 标准响应数组（至少包含 state 与 url），用于接入 OSS、COS、七牛等云存储
-    // 配置后本地存储逻辑不再执行
+    // 文件与 base64 涂鸦统一走此处理器；配置后本地存储逻辑不再执行
     'upload_handler' => null,
 
     // 本地存储配置
@@ -87,6 +88,7 @@ return [
     ],
 
     // 远程图片抓取，存在 SSRF 风险，默认关闭
+    // 开启后仅允许公网 HTTP/HTTPS 地址，逐跳校验重定向并固定已校验的 IP，且限制响应体积
     'catcher' => [
         // 是否启用抓取
         'enable' => false,
@@ -95,11 +97,9 @@ return [
         'max_size' => 10 * 1024 * 1024,
         'allow_exts' => ['.jpg', '.jpeg', '.png', '.gif', '.webp'],
         'url_prefix' => '',
-        // 允许抓取的本地域名，用于开发环境
-        'local_domain' => ['127.0.0.1', 'localhost'],
     ],
 
-    // 在线管理与文件列表
+    // 在线管理与文件列表，请求 size 会被限制在 1~100
     'manager' => [
         'image' => [
             'action' => 'listimage',

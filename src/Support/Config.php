@@ -1,125 +1,173 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Initearth\ThinkUeditor\Support;
 
-class Config
+final class Config
 {
-    public static function load(): array
+    /** @var array<string, mixed> */
+    private readonly array $values;
+
+    /** @var array<string, Action> */
+    private readonly array $actions;
+
+    /** @param array<string, mixed> $userConfig */
+    public function __construct(array $userConfig = [], private readonly ?string $rootPath = null)
     {
         $default = require dirname(__DIR__, 2) . '/config/ueditor.php';
-        $user = (array) config('ueditor', []);
-
-        foreach ($user as $key => $value) {
-            if (is_array($value) && isset($default[$key]) && is_array($default[$key])) {
-                $default[$key] = array_replace($default[$key], $value);
-                continue;
-            }
-
-            $default[$key] = $value;
-        }
-
-        return $default;
+        $this->values = self::mergeRecursive($default, $userConfig);
+        $this->actions = [
+            'config' => Action::Config,
+            (string) $this->get('image.action') => Action::Image,
+            (string) $this->get('scrawl.action') => Action::Scrawl,
+            (string) $this->get('video.action') => Action::Video,
+            (string) $this->get('audio.action') => Action::Audio,
+            (string) $this->get('file.action') => Action::File,
+            (string) $this->get('manager.image.action') => Action::ListImage,
+            (string) $this->get('manager.file.action') => Action::ListFile,
+            (string) $this->get('catcher.action') => Action::CatchImage,
+        ];
     }
 
-    public static function get(string $key = '', $default = null)
+    public function get(string $key, mixed $default = null): mixed
     {
-        $config = static::load();
-
-        if ($key === '') {
-            return $config;
-        }
+        $value = $this->values;
 
         foreach (explode('.', $key) as $segment) {
-            if (!is_array($config) || !array_key_exists($segment, $config)) {
+            if (!is_array($value) || !array_key_exists($segment, $value)) {
                 return $default;
             }
 
-            $config = $config[$segment];
+            $value = $value[$segment];
         }
 
-        return $config;
+        return $value;
     }
 
-    public static function storage_root(): string
+    public function resolveAction(string $action): ?Action
     {
-        $root = (string) static::get('storage.root', '');
+        return $this->actions[$action] ?? null;
+    }
+
+    public function storageRoot(): string
+    {
+        $root = (string) $this->get('storage.root', '');
 
         if ($root === '') {
-            return app()->getRootPath() . 'public' . DIRECTORY_SEPARATOR . 'storage';
+            return rtrim($this->basePath(), '/\\') . DIRECTORY_SEPARATOR . 'public' . DIRECTORY_SEPARATOR . 'storage';
         }
 
-        if (!preg_match('/^([a-zA-Z]:[\\\\\/]|\/)/', $root)) {
-            return app()->getRootPath() . ltrim($root, '/\\');
+        $isAbsolute = str_starts_with($root, '/')
+            || str_starts_with($root, '\\\\')
+            || preg_match('/^[a-zA-Z]:[\\\\\/]/', $root) === 1;
+
+        if ($isAbsolute) {
+            return rtrim($root, '/\\');
         }
 
-        return rtrim($root, '/\\');
+        return rtrim($this->basePath(), '/\\') . DIRECTORY_SEPARATOR . ltrim($root, '/\\');
     }
 
-    public static function storage_url(): string
+    public function storageUrl(): string
     {
-        return rtrim((string) static::get('storage.url', '/storage'), '/');
+        return rtrim((string) $this->get('storage.url', '/storage'), '/');
     }
 
-    public static function build(): array
+    /** @return array<string, mixed> */
+    public function build(): array
     {
         return [
-            'imageActionName' => (string) static::get('image.action', 'uploadimage'),
-            'imageFieldName' => (string) static::get('image.field', 'upfile'),
-            'imageMaxSize' => (int) static::get('image.max_size', 10485760),
-            'imageAllowFiles' => array_values((array) static::get('image.allow_exts', [])),
-            'imageCompressEnable' => (bool) static::get('image.compress_enable', true),
-            'imageCompressBorder' => (int) static::get('image.compress_border', 5000),
-            'imageInsertAlign' => (string) static::get('image.insert_align', 'none'),
+            'imageActionName' => (string) $this->get('image.action'),
+            'imageFieldName' => (string) $this->get('image.field'),
+            'imageMaxSize' => (int) $this->get('image.max_size'),
+            'imageAllowFiles' => array_values((array) $this->get('image.allow_exts', [])),
+            'imageCompressEnable' => (bool) $this->get('image.compress_enable'),
+            'imageCompressBorder' => (int) $this->get('image.compress_border'),
+            'imageInsertAlign' => (string) $this->get('image.insert_align'),
             'imageUrlPrefix' => '',
 
-            'scrawlActionName' => (string) static::get('scrawl.action', 'uploadscrawl'),
-            'scrawlFieldName' => (string) static::get('scrawl.field', 'upfile'),
-            'scrawlMaxSize' => (int) static::get('scrawl.max_size', 10485760),
+            'scrawlActionName' => (string) $this->get('scrawl.action'),
+            'scrawlFieldName' => (string) $this->get('scrawl.field'),
+            'scrawlMaxSize' => (int) $this->get('scrawl.max_size'),
             'scrawlUrlPrefix' => '',
-            'scrawlInsertAlign' => (string) static::get('scrawl.insert_align', 'none'),
+            'scrawlInsertAlign' => (string) $this->get('scrawl.insert_align'),
 
-            'snapscreenActionName' => (string) static::get('image.action', 'uploadimage'),
+            'snapscreenActionName' => (string) $this->get('image.action'),
             'snapscreenUrlPrefix' => '',
             'snapscreenInsertAlign' => 'none',
 
-            'catcherLocalDomain' => array_values((array) static::get('catcher.local_domain', [])),
-            'catcherActionName' => (string) static::get('catcher.action', 'catchimage'),
-            'catcherFieldName' => (string) static::get('catcher.field', 'source'),
+            'catcherLocalDomain' => [],
+            'catcherActionName' => (string) $this->get('catcher.action'),
+            'catcherFieldName' => (string) $this->get('catcher.field'),
             'catcherUrlPrefix' => '',
-            'catcherMaxSize' => (int) static::get('catcher.max_size', 10485760),
-            'catcherAllowFiles' => array_values((array) static::get('catcher.allow_exts', [])),
+            'catcherMaxSize' => (int) $this->get('catcher.max_size'),
+            'catcherAllowFiles' => array_values((array) $this->get('catcher.allow_exts', [])),
 
-            'videoActionName' => (string) static::get('video.action', 'uploadvideo'),
-            'videoFieldName' => (string) static::get('video.field', 'upfile'),
+            'videoActionName' => (string) $this->get('video.action'),
+            'videoFieldName' => (string) $this->get('video.field'),
             'videoUrlPrefix' => '',
-            'videoMaxSize' => (int) static::get('video.max_size', 104857600),
-            'videoAllowFiles' => array_values((array) static::get('video.allow_exts', [])),
+            'videoMaxSize' => (int) $this->get('video.max_size'),
+            'videoAllowFiles' => array_values((array) $this->get('video.allow_exts', [])),
 
-            'audioActionName' => (string) static::get('audio.action', 'uploadaudio'),
-            'audioFieldName' => (string) static::get('audio.field', 'upfile'),
+            'audioActionName' => (string) $this->get('audio.action'),
+            'audioFieldName' => (string) $this->get('audio.field'),
             'audioUrlPrefix' => '',
-            'audioMaxSize' => (int) static::get('audio.max_size', 52428800),
-            'audioAllowFiles' => array_values((array) static::get('audio.allow_exts', [])),
+            'audioMaxSize' => (int) $this->get('audio.max_size'),
+            'audioAllowFiles' => array_values((array) $this->get('audio.allow_exts', [])),
 
-            'fileActionName' => (string) static::get('file.action', 'uploadfile'),
-            'fileFieldName' => (string) static::get('file.field', 'upfile'),
+            'fileActionName' => (string) $this->get('file.action'),
+            'fileFieldName' => (string) $this->get('file.field'),
             'fileUrlPrefix' => '',
-            'fileMaxSize' => (int) static::get('file.max_size', 52428800),
-            'fileAllowFiles' => array_values((array) static::get('file.allow_exts', [])),
+            'fileMaxSize' => (int) $this->get('file.max_size'),
+            'fileAllowFiles' => array_values((array) $this->get('file.allow_exts', [])),
 
-            'imageManagerActionName' => (string) static::get('manager.image.action', 'listimage'),
-            'imageManagerListSize' => (int) static::get('manager.image.list_size', 20),
+            'imageManagerActionName' => (string) $this->get('manager.image.action'),
+            'imageManagerListSize' => (int) $this->get('manager.image.list_size'),
             'imageManagerUrlPrefix' => '',
-            'imageManagerInsertAlign' => (string) static::get('manager.image.insert_align', 'none'),
-            'imageManagerAllowFiles' => array_values((array) static::get('manager.image.allow_exts', [])),
+            'imageManagerInsertAlign' => (string) $this->get('manager.image.insert_align'),
+            'imageManagerAllowFiles' => array_values((array) $this->get('manager.image.allow_exts', [])),
 
-            'fileManagerActionName' => (string) static::get('manager.file.action', 'listfile'),
+            'fileManagerActionName' => (string) $this->get('manager.file.action'),
             'fileManagerUrlPrefix' => '',
-            'fileManagerListSize' => (int) static::get('manager.file.list_size', 20),
-            'fileManagerAllowFiles' => array_values((array) static::get('manager.file.allow_exts', [])),
+            'fileManagerListSize' => (int) $this->get('manager.file.list_size'),
+            'fileManagerAllowFiles' => array_values((array) $this->get('manager.file.allow_exts', [])),
 
-            'toolbarShows' => (object) (array) static::get('toolbar_shows', []),
-            'shortcutMenuShows' => (object) (array) static::get('shortcut_menu_shows', []),
+            'toolbarShows' => (object) (array) $this->get('toolbar_shows', []),
+            'shortcutMenuShows' => (object) (array) $this->get('shortcut_menu_shows', []),
         ];
+    }
+
+    private function basePath(): string
+    {
+        if ($this->rootPath !== null) {
+            return $this->rootPath;
+        }
+
+        return app()->getRootPath();
+    }
+
+    /**
+     * @param array<string, mixed> $base
+     * @param array<string, mixed> $override
+     * @return array<string, mixed>
+     */
+    private static function mergeRecursive(array $base, array $override): array
+    {
+        foreach ($override as $key => $value) {
+            if (
+                is_array($value)
+                && is_array($base[$key] ?? null)
+                && !array_is_list($value)
+                && !array_is_list($base[$key])
+            ) {
+                $base[$key] = self::mergeRecursive($base[$key], $value);
+                continue;
+            }
+
+            $base[$key] = $value;
+        }
+
+        return $base;
     }
 }

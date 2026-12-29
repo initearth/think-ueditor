@@ -1,106 +1,108 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Initearth\ThinkUeditor\Controller;
 
+use Initearth\ThinkUeditor\Support\Action;
+use Initearth\ThinkUeditor\Support\Catcher;
+use Initearth\ThinkUeditor\Support\Config;
+use Initearth\ThinkUeditor\Support\UploadFile;
+use Initearth\ThinkUeditor\Support\Uploader;
+use JsonException;
+use think\file\UploadedFile;
 use think\Request;
 use think\Response;
-use Initearth\ThinkUeditor\Support\Config;
-use Initearth\ThinkUeditor\Support\Uploader;
+use Throwable;
 
-class Server
+final class Server
 {
+    public function __construct(
+        private readonly Config $config,
+        private readonly Uploader $uploader,
+        private readonly Catcher $catcher,
+    ) {
+    }
+
     public function index(Request $request): Response
     {
-        if (!Config::get('enable', true)) {
+        try {
+            return $this->dispatch($request);
+        } catch (Throwable) {
+            return $this->result(['state' => '服务器处理失败'], $request);
+        }
+    }
+
+    private function dispatch(Request $request): Response
+    {
+        if ($this->config->get('enable', true) !== true) {
             return $this->result(['state' => 'UEditor 接口已关闭'], $request);
         }
 
         $action = (string) $request->param('action', 'config');
-
-        if ($action === '' || $action === 'config') {
-            return $this->result(Config::build(), $request);
-        }
-
-        $type = $this->resolve_action($action);
+        $type = $action === '' ? Action::Config : $this->config->resolveAction($action);
 
         if ($type === null) {
             return $this->result(['state' => '未知的 action：' . $action], $request);
         }
 
-        if (in_array($type, ['image', 'scrawl', 'video', 'audio', 'file'], true)) {
-            return $this->upload($type, $request);
+        if ($type === Action::Config) {
+            return $this->result($this->config->build(), $request);
         }
 
-        if ($type === 'listimage' || $type === 'listfile') {
-            return $this->lists(substr($type, 4), $request);
+        if (!$this->authorize($request)) {
+            return $this->result(['state' => '无操作权限'], $request);
         }
 
-        return $this->catch_images($request);
+        return match ($type) {
+            Action::Image, Action::Scrawl, Action::Video, Action::Audio, Action::File => $this->upload($type->value, $request),
+            Action::ListImage, Action::ListFile => $this->lists(substr($type->value, 4), $request),
+            Action::CatchImage => $this->catchImages($request),
+        };
     }
 
-    protected function resolve_action(string $action): ?string
+    private function authorize(Request $request): bool
     {
-        $map = [
-            (string) Config::get('image.action', 'uploadimage') => 'image',
-            (string) Config::get('scrawl.action', 'uploadscrawl') => 'scrawl',
-            (string) Config::get('video.action', 'uploadvideo') => 'video',
-            (string) Config::get('audio.action', 'uploadaudio') => 'audio',
-            (string) Config::get('file.action', 'uploadfile') => 'file',
-            (string) Config::get('manager.image.action', 'listimage') => 'listimage',
-            (string) Config::get('manager.file.action', 'listfile') => 'listfile',
-            (string) Config::get('catcher.action', 'catchimage') => 'catchimage',
-        ];
+        $auth = $this->config->get('auth');
 
-        $aliases = [
-            'image' => 'image',
-            'crawl' => 'scrawl',
-            'video' => 'video',
-            'audio' => 'audio',
-            'file' => 'file',
-            'listImage' => 'listimage',
-            'listFile' => 'listfile',
-            'catch' => 'catchimage',
-        ];
-
-        return $map[$action] ?? $aliases[$action] ?? null;
+        return !is_callable($auth) || $auth($request) === true;
     }
 
-    protected function upload(string $type, Request $request): Response
+    private function upload(string $type, Request $request): Response
     {
-        $auth = Config::get('upload_auth');
+        $field = (string) $this->config->get($type . '.field', 'upfile');
+        $file = $this->firstFile($request, $field);
 
-        if (is_callable($auth) && $auth($request) === false) {
-            return $this->result(['state' => '无上传权限'], $request);
-        }
+        if ($file === null && $type === 'scrawl') {
+            $content = $request->param($field, '');
 
-        $field = (string) Config::get($type . '.field', 'upfile');
-        $file = $request->file($field) ?: $request->file('file') ?: $request->file('upfile');
-
-        if ($type === 'scrawl' && !$file) {
             return $this->result(
-                Uploader::upload_scrawl((string) $request->param($field, '')),
+                $this->uploader->uploadScrawl(is_string($content) ? $content : ''),
                 $request
             );
         }
 
-        if (!$file) {
+        if ($file === null) {
             return $this->result(['state' => '未找到上传文件'], $request);
         }
 
-        return $this->result(Uploader::upload($type, $file), $request);
+        $payload = UploadFile::fromUploadedFile($file, $type, (array) $this->config->get($type, []));
+
+        return $this->result($this->uploader->upload($type, $payload), $request);
     }
 
-    protected function lists(string $type, Request $request): Response
+    private function lists(string $type, Request $request): Response
     {
-        $start = (int) $request->param('start', 0);
-        $size = (int) $request->param('size', Config::get('manager.' . $type . '.list_size', 20));
+        $start = max(0, (int) $request->param('start', 0));
+        $size = (int) $request->param('size', $this->config->get('manager.' . $type . '.list_size', 20));
 
-        return $this->result(Uploader::lists($type, $start, $size), $request);
+        return $this->result($this->uploader->lists($type, $start, $size), $request);
     }
 
-    protected function catch_images(Request $request): Response
+    private function catchImages(Request $request): Response
     {
-        $sources = $request->param('source', []);
+        $field = (string) $this->config->get('catcher.field', 'source');
+        $sources = $request->param($field, []);
 
         if (!is_array($sources)) {
             $sources = [$sources];
@@ -109,28 +111,46 @@ class Server
         $list = [];
 
         foreach (array_slice($sources, 0, 10) as $url) {
-            if (!is_string($url) || $url === '') {
-                continue;
+            if (is_string($url) && $url !== '') {
+                $list[] = $this->catcher->fetch($url);
             }
-
-            $list[] = Uploader::catch_image($url);
         }
 
         return $this->result(['state' => 'SUCCESS', 'list' => $list], $request);
     }
 
-    protected function result(array $data, Request $request): Response
+    private function firstFile(Request $request, string $field): ?UploadedFile
     {
+        $file = $request->file($field);
+
+        if (is_array($file)) {
+            $file = reset($file);
+        }
+
+        return $file instanceof UploadedFile ? $file : null;
+    }
+
+    /** @param array<string, mixed> $data */
+    private function result(array $data, Request $request): Response
+    {
+        try {
+            $json = json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR);
+        } catch (JsonException) {
+            $json = '{"state":"响应数据编码失败"}';
+        }
+
         $callback = (string) $request->param('callback', '');
 
-        if ($callback !== '' && preg_match('/^[a-zA-Z_][a-zA-Z0-9_.]*$/', $callback)) {
-            $json = json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
-
+        if ($callback !== '' && preg_match('/^[A-Za-z_$][A-Za-z0-9_$]{0,63}$/', $callback) === 1) {
             return response($callback . '(' . $json . ');', 200, [
                 'Content-Type' => 'application/javascript; charset=utf-8',
+                'X-Content-Type-Options' => 'nosniff',
             ]);
         }
 
-        return json($data);
+        return response($json, 200, [
+            'Content-Type' => 'application/json; charset=utf-8',
+            'X-Content-Type-Options' => 'nosniff',
+        ]);
     }
 }

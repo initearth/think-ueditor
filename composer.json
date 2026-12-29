@@ -20,14 +20,36 @@
         "editor",
         "upload"
     ],
+    "support": {
+        "issues": "https://github.com/initearth/think-ueditor/issues",
+        "source": "https://github.com/initearth/think-ueditor"
+    },
     "require": {
-        "php": ">=8.0",
-        "topthink/framework": "^8.0"
+        "php": ">=8.3",
+        "topthink/framework": "^8.1"
+    },
+    "require-dev": {
+        "phpstan/phpstan": "^2.1",
+        "phpunit/phpunit": "^11.5"
     },
     "autoload": {
         "psr-4": {
             "Initearth\\ThinkUeditor\\": "src/"
         }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Initearth\\ThinkUeditor\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "analyse": "phpstan analyse --no-progress --memory-limit=512M",
+        "check": [
+            "@composer validate --strict",
+            "@test",
+            "@analyse"
+        ]
     },
     "extra": {
         "ueditor-plus": {
