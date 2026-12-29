@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /**
  * 本地预览路由：仅用于 php -S 预览 examples/ 中的上传接口示例，请勿用于生产环境。
- * 启动：php -S 127.0.0.1:8080 examples/preview-router.php
+ * 启动：php -S 127.0.0.1:8100 examples/preview-router.php
  */
 
 use app\common\ueditor\Catcher;
@@ -130,6 +130,25 @@ if (str_starts_with($path, '/component/ueditor/')) {
 
 if (str_starts_with($path, '/storage/')) {
     return $serveFile($storageDir, substr($path, strlen('/storage/')));
+}
+
+// file_cloud.url 默认指向的 iframe 演示页，仅用于本地预览
+if ($path === '/layer/test/1.html') {
+    header('Content-Type: text/html; charset=utf-8');
+    header('X-Content-Type-Options: nosniff');
+    echo <<<'HTML'
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><title>云上传 iframe 示例</title></head>
+<body style="font-family:system-ui,sans-serif;padding:16px">
+<h2 style="font-size:16px">云上传窗口示例</h2>
+<p>此页面由 <code>examples/preview-router.php</code> 提供，用于演示 <code>layer.open</code> 打开的 iframe 地址。</p>
+<p>实际项目中请在 <code>config/ueditor.php</code> 的 <code>file_cloud.url</code> 配置您的云上传页面。</p>
+</body>
+</html>
+HTML;
+
+    return true;
 }
 
 return false;
