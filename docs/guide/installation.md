@@ -20,7 +20,7 @@ composer require initearth/think-ueditor
 php think ueditor:publish
 ```
 
-默认发布到 `public/vendor/ueditor`。可用选项：
+默认发布到 `public/component/ueditor`。可用选项：
 
 | 选项 | 说明 |
 | --- | --- |

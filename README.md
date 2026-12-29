@@ -30,7 +30,7 @@ composer require initearth/think-ueditor
 php think ueditor:publish
 ```
 
-默认发布到 `public/vendor/ueditor`，`--force` 覆盖已有文件并清理上游已删除的过期文件，`--target` 指定其他目录。不要直接修改包内 `resources/assets/ueditor`，自动同步会覆盖。
+默认发布到 `public/component/ueditor`，`--force` 覆盖已有文件并清理上游已删除的过期文件，`--target` 指定其他目录。不要直接修改包内 `resources/assets/ueditor`，自动同步会覆盖。
 
 升级包之后重新发布并覆盖：
 
@@ -42,9 +42,9 @@ php think ueditor:publish --force
 ## 前端使用
 
 ```html
-<script>window.UEDITOR_HOME_URL = '/vendor/ueditor/';</script>
-<script src="/vendor/ueditor/ueditor.config.js"></script>
-<script src="/vendor/ueditor/ueditor.all.js"></script>
+<script>window.UEDITOR_HOME_URL = '/component/ueditor/';</script>
+<script src="/component/ueditor/ueditor.config.js"></script>
+<script src="/component/ueditor/ueditor.all.js"></script>
 
 <script id="editor" type="text/plain" style="height:500px"></script>
 <script>

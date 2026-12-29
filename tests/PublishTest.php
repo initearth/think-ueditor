@@ -12,9 +12,17 @@ use think\console\output\driver\Buffer;
 
 class PublishTest extends TestCase
 {
+    public function testDefaultPublishPath(): void
+    {
+        $command = new Publish();
+
+        self::assertStringContainsString('public/component/ueditor', $command->getDescription());
+        self::assertStringContainsString('public/component/ueditor', $command->getDefinition()->getOption('target')->getDescription());
+    }
+
     public function testPublishCopiesOnlyWhenNeededOrForced(): void
     {
-        $target = $this->tempDir . '/public/vendor/ueditor';
+        $target = $this->tempDir . '/public/component/ueditor';
         $first = $this->runPublish(['--target' => $target]);
         $total = $this->countFiles($target);
 

@@ -1,6 +1,6 @@
 # 上传接口示例
 
-本目录提供一个可复制到 ThinkPHP 8 应用中的 UEditor Plus 后端上传接口示例。包本身只内置前端静态资源与 `ueditor:publish` 命令，不再自动注册上传路由。
+本目录提供一个可复制到 ThinkPHP 8 应用中的 UEditor Plus 后端上传接口示例。包本身内置前端静态资源、`action=config` 配置接口与 `ueditor:publish` 命令（默认发布到 `public/component/ueditor`），不处理上传请求。
 
 ## 目录说明
 

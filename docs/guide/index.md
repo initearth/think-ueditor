@@ -5,7 +5,7 @@
 ## 能力一览
 
 - 内置 `action=config` 配置接口，自动复制 `config/ueditor.php` 并注册 `/ueditor/server` 路由
-- 自动注册 `ueditor:publish` 命令，一键发布前端资源到 `public/vendor/ueditor`
+- 自动注册 `ueditor:publish` 命令，一键发布前端资源到 `public/component/ueditor`
 - `--force` 覆盖并清理上游已删除的过期文件，`--target` 支持自定义输出目录
 - `examples/` 提供完整的 ThinkPHP 8 上传控制器、支持类、配置、路由与演示页面
 - 示例支持图片、涂鸦、视频、音频、附件上传，以及图片/文件列表与远程图片抓取

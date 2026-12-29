@@ -98,8 +98,8 @@ if ($path === '/' || $path === '/ueditor-demo.html') {
     return $serveFile($exampleDir . '/public', 'ueditor-demo.html');
 }
 
-if (str_starts_with($path, '/vendor/ueditor/')) {
-    return $serveFile($assetDir, substr($path, strlen('/vendor/ueditor/')));
+if (str_starts_with($path, '/component/ueditor/')) {
+    return $serveFile($assetDir, substr($path, strlen('/component/ueditor/')));
 }
 
 if (str_starts_with($path, '/storage/')) {

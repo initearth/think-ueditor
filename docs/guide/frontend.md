@@ -1,9 +1,9 @@
 # 前端接入
 
 ```html
-<script>window.UEDITOR_HOME_URL = '/vendor/ueditor/';</script>
-<script src="/vendor/ueditor/ueditor.config.js"></script>
-<script src="/vendor/ueditor/ueditor.all.js"></script>
+<script>window.UEDITOR_HOME_URL = '/component/ueditor/';</script>
+<script src="/component/ueditor/ueditor.config.js"></script>
+<script src="/component/ueditor/ueditor.all.js"></script>
 
 <script id="editor" type="text/plain" style="height:500px"></script>
 <script>
@@ -38,5 +38,5 @@ var ue = UE.getEditor('editor', {
 资源目录内含 `version.txt`，前端可在 URL 后追加版本号参数规避缓存：
 
 ```html
-<script src="/vendor/ueditor/ueditor.all.js?v=4.5.0"></script>
+<script src="/component/ueditor/ueditor.all.js?v=4.5.0"></script>
 ```

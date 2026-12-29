@@ -17,14 +17,14 @@ final class Publish extends Command
     {
         $this->setName('ueditor:publish')
             ->addOption('force', 'f', Option::VALUE_NONE, '覆盖已存在的静态资源并清理过期文件')
-            ->addOption('target', 't', Option::VALUE_REQUIRED, '发布目标目录，默认 public/vendor/ueditor')
-            ->setDescription('发布 UEditor Plus 静态资源到 public/vendor/ueditor');
+            ->addOption('target', 't', Option::VALUE_REQUIRED, '发布目标目录，默认 public/component/ueditor')
+            ->setDescription('发布 UEditor Plus 静态资源到 public/component/ueditor');
     }
 
     protected function handle(): void
     {
         $source = dirname(__DIR__, 2) . '/resources/assets/ueditor';
-        $target = rtrim((string) ($this->input->getOption('target') ?: $this->app->getRootPath() . 'public/vendor/ueditor'), '/\\');
+        $target = rtrim((string) ($this->input->getOption('target') ?: $this->app->getRootPath() . 'public/component/ueditor'), '/\\');
 
         if ($target === '' || preg_match('/^[a-zA-Z]:$/', $target) === 1) {
             $this->output->error('发布目标目录无效：' . $target);
