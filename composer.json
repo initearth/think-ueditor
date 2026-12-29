@@ -25,7 +25,8 @@
         "source": "https://github.com/initearth/think-ueditor"
     },
     "require": {
-        "php": ">=8.4"
+        "php": ">=8.4",
+        "topthink/framework": "^8.1"
     },
     "scripts": {
         "lint": "php -l config/ueditor.php",
