@@ -88,6 +88,17 @@ return [
         'height' => 500,
     ],
 
+    // UEditor Plus 工具栏图标配置，键为按钮名（与 toolbars / toolbar_shows 一致）
+    // 支持字段：title 悬浮提示、label 文字文案、content iconfont 码点、font_family 字体名、
+    //           image 图标图片 URL（优先于 content）、css 追加到 .edui-icon 的额外样式
+    'toolbar_icons' => [
+        // 云上传（filecloud）自定义按钮：使用独立图片图标（由 ueditor:publish 发布到 /component/ueditor/icons/）
+        'filecloud' => [
+            'title' => '云上传',
+            'image' => '/component/ueditor/icons/cloud-upload.svg',
+        ],
+    ],
+
     // UEditor Plus 工具栏显示项，true 显示、false 隐藏（与 ueditor.config.js 的 toolbars 按钮名一一对应）
     'toolbar_shows' => [
         'fullscreen' => true,                    // 全屏

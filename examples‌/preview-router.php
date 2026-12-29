@@ -40,7 +40,6 @@ $config = new Config([
         'root' => $storageDir,
         'url' => '/storage',
     ],
-    'toolbar_icons' => require $rootDir . '/config/ueditor-icons.php',
 ], $exampleDir);
 
 $app = new App($rootDir);

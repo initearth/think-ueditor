@@ -1,6 +1,6 @@
 /*!
  * UEditor Plus 工具栏图标运行时
- * 读取后端 config/ueditor-icons.php 下发的 toolbarIcons，为内置与自定义按钮应用图标样式。
+ * 读取后端 config/ueditor.php 下发的 toolbarIcons，为内置与自定义按钮应用图标样式。
  * 本文件位于 resources/custom/，不会被 UEditor Plus 上游同步覆盖。
  */
 (function (global) {

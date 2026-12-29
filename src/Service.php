@@ -13,10 +13,7 @@ final class Service extends BaseService
     public function register(): void
     {
         $this->app->bind(Config::class, static fn (): Config => new Config(
-            [
-                ...(array) config('ueditor', []),
-                'toolbar_icons' => (array) config('ueditor_icons', []),
-            ],
+            (array) config('ueditor', []),
         ));
     }
 

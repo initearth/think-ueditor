@@ -1,6 +1,6 @@
 /*!
  * UEditor Plus 自定义工具栏按钮
- * 注册云上传按钮 fileCloud（前端按钮名统一小写为 filecloud），图标来自 config/ueditor-icons.php。
+ * 注册云上传按钮 fileCloud（前端按钮名统一小写为 filecloud），图标来自 config/ueditor.php 的 toolbar_icons。
  * 在 ueditor.all.js 之后、UE.getEditor() 之前引入；按钮名需同时加入 toolbars 与 toolbarShows。
  *
  * 点击行为：
