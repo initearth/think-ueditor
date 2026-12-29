@@ -29,6 +29,7 @@ return [
         'action' => 'uploadscrawl',
         'field' => 'upfile',
         'max_size' => 10 * 1024 * 1024,
+        'allow_exts' => ['.png', '.jpg', '.jpeg', '.gif', '.webp', '.bmp'],
         'insert_align' => 'none',
     ],
 
@@ -80,12 +81,13 @@ return [
     ],
 
     // 自定义云上传按钮（fileCloud，前端按钮名统一小写为 filecloud）
-    // url 留空时点击按钮触发编辑器 filecloud 事件，由宿主页面监听处理；填写后弹出 iframe 对话框
+    // 点击后调用宿主页面已加载的 layui layer.open 打开 iframe；url 为空时改为触发编辑器 filecloud 事件
     'file_cloud' => [
         'title' => '云上传',
-        'url' => '',
-        'width' => 800,
-        'height' => 500,
+        'url' => '/layer/test/1.html',
+        'area' => ['380px', '80%'],
+        'shadeClose' => true,
+        'shade' => 0.8,
     ],
 
     // UEditor Plus 工具栏图标配置，键为按钮名（与 toolbars / toolbar_shows 一致）

@@ -70,7 +70,7 @@ var ue = UE.getEditor('editor', {
 | `catcher` / `manager` | 远程抓取与在线管理的前端配置 |
 | `toolbar_shows` / `shortcut_menu_shows` | 下发为 `toolbarShows` / `shortcutMenuShows`，控制工具栏与右键菜单显示 |
 
-工具栏图标与其他前端配置统一在 `config/ueditor.php` 的 `toolbar_icons` 中配置（以 `toolbarIcons` 下发）；`ueditor:publish` 会一并发布 `resources/custom/ueditor-icons.js` 与 `resources/custom/ueditor-buttons.js`（提供 `fileCloud` 自定义按钮，配置见 `config/ueditor.php` 的 `file_cloud` 与 `toolbar_shows.filecloud`）。
+工具栏图标与其他前端配置统一在 `config/ueditor.php` 的 `toolbar_icons` 中配置（以 `toolbarIcons` 下发）；`ueditor:publish` 会一并发布 `resources/custom/ueditor-icons.js` 与 `resources/custom/ueditor-buttons.js`（提供 `fileCloud` 自定义按钮，配置见 `config/ueditor.php` 的 `file_cloud` 与 `toolbar_shows.filecloud`）。点击该按钮时调用宿主页面已加载的 layui `layer.open` 打开 `file_cloud.url` 指定的 iframe 地址，本包不引入 layui；未加载 `layer` 或 `url` 为空时改为触发编辑器 `filecloud` 事件。
 
 响应通过 `initearth/think-response` 的 `Response` 服务统一构建，并由 `Support\UeditorFormatter` 适配为 UEditor Plus 要求的顶层 JSON 协议（不套用五字段包装）。跨域请求携带合法 `callback` 时返回 JSONP（仅允许 `[A-Za-z_$][A-Za-z0-9_$]{0,63}`，并附 `X-Content-Type-Options: nosniff`）。嵌套配置递归合并，列表型配置整体替换。
 

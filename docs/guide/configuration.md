@@ -44,12 +44,18 @@
 
 包内已提供 `filecloud` 云上传自定义按钮（UEditor 前端会把工具栏按钮名转为小写，因此配置键统一为 `filecloud`），默认复用 `insertimage` 的图标（`edui-iconfont` 码点 `\e605`）：
 
-- `config/ueditor.php` 的 `file_cloud` 配置（`title` / `url` / `width` / `height`）通过 `fileCloud` 字段下发；`toolbar_shows.filecloud` 控制显隐
+- `config/ueditor.php` 的 `file_cloud` 配置（`title` / `url` / `area` / `shadeClose` / `shade`）通过 `fileCloud` 字段下发；`toolbar_shows.filecloud` 控制显隐，`url` 即 `layer.open` 打开的 iframe 地址
 - `config/ueditor.php` 的 `toolbar_icons.filecloud` 通过 `content` 复用 `insertimage` 图标，也可改为自有 `image` 图片或 `content` 码点
-- `ueditor-buttons.js` 通过 `UE.registerUI('filecloud', ...)` 注册按钮：`file_cloud.url` 为空时触发编辑器 `filecloud` 事件，填写后弹出 iframe 对话框
-- 宿主页面需将 `'filecloud'` 加入 `toolbars`（可克隆 `UEDITOR_CONFIG.toolbars` 后追加），并按如下顺序引入脚本：
+- `ueditor-buttons.js` 通过 `UE.registerUI('filecloud', ...)` 注册按钮：点击后调用宿主页面已加载的 layui `layer.open({ type: 2, title, shadeClose, shade, area, content })`；本包不引入 layui。`url` 为空或宿主未加载 `layer` 时降级触发编辑器 `filecloud` 事件
+- 宿主页面需自行加载 layui（暴露全局 `layer` 或 `layui.layer`），将 `'filecloud'` 加入 `toolbars`（可克隆 `UEDITOR_CONFIG.toolbars` 后追加），并按如下顺序引入脚本：
 
 ```html
+<script src="/path/to/layui.js"></script>
+<script>
+layui.use(function () {
+    window.layer = layui.layer;
+});
+</script>
 <script src="/component/ueditor/ueditor.config.js"></script>
 <script src="/component/ueditor/ueditor.all.js"></script>
 <script src="/component/ueditor/ueditor-icons.js"></script>
@@ -59,7 +65,7 @@ var toolbars = UEDITOR_CONFIG.toolbars.map(function (row) { return row.slice(); 
 toolbars[toolbars.length - 1].push('filecloud');
 var ue = UE.getEditor('editor', { serverUrl: '/ueditor/server', toolbars: toolbars });
 ue.addListener('filecloud', function () {
-    // 打开自定义云上传选择器，上传完成后调用 ue.execCommand('insertHtml', html)
+    // 未配置 url 或未加载 layer 时的降级处理
 });
 </script>
 ```
