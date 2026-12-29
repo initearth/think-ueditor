@@ -59,7 +59,10 @@
         "think": {
             "services": [
                 "Initearth\\ThinkUeditor\\Service"
-            ]
+            ],
+            "config": {
+                "ueditor": "config/ueditor.php"
+            }
         }
     },
     "config": {

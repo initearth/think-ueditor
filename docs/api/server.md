@@ -1,6 +1,6 @@
-# 示例后端接口
+# 后端接口
 
-以下为 `examples/app/controller/UeditorController.php` 实现的接口契约。默认路由为 `/ueditor/server`（由 `examples/route/ueditor.php` 注册），支持 `GET|POST`。请求通过 `action` 参数分发，action 名称可在配置中自定义。
+包内 `src/Controller/ConfigController.php` 仅提供 `config` action（见[配置接口](../guide/configuration.md)），不处理上传。以下完整接口契约为 `examples/app/controller/UeditorController.php` 的示例实现。默认路由为 `/ueditor/server`（由 `examples/route/ueditor.php` 注册），支持 `GET|POST`。请求通过 `action` 参数分发，action 名称可在配置中自定义。
 
 | action | 说明 |
 | --- | --- |

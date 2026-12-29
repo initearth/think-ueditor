@@ -8,9 +8,11 @@ composer require initearth/think-ueditor
 
 安装后 ThinkPHP 会自动完成：
 
-- 服务注册：`extra.think.services`，注册 `ueditor:publish` 命令
+- 服务注册：`extra.think.services`（注册配置服务与 `ueditor:publish` 命令）
+- 配置复制：`extra.think.config`，生成 `config/ueditor.php`（已存在则不覆盖）
+- 配置接口路由：默认 `/ueditor/server`，仅响应 `action=config`，不处理上传
 
-本包不再自动复制上传配置或注册上传路由；上传接口请复制 `examples/` 中的参考实现到应用。
+上传接口请复制 `examples/` 中的参考实现到应用。
 
 ## 发布静态资源
 

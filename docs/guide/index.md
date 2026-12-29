@@ -1,9 +1,10 @@
 # 简介
 
-`initearth/think-ueditor` 是 [UEditor Plus](https://github.com/modstart-lib/ueditor-plus) 的 ThinkPHP 8 静态资源集成包，内置前端产物与发布命令；上传后端接口以可复制的示例形式提供在 `examples/` 目录，由应用自行掌控。
+`initearth/think-ueditor` 是 [UEditor Plus](https://github.com/modstart-lib/ueditor-plus) 的 ThinkPHP 8 集成包，内置前端产物、配置接口（`action=config`）与发布命令；上传后端接口以可复制的示例形式提供在 `examples/` 目录，由应用自行掌控。
 
 ## 能力一览
 
+- 内置 `action=config` 配置接口，自动复制 `config/ueditor.php` 并注册 `/ueditor/server` 路由
 - 自动注册 `ueditor:publish` 命令，一键发布前端资源到 `public/vendor/ueditor`
 - `--force` 覆盖并清理上游已删除的过期文件，`--target` 支持自定义输出目录
 - `examples/` 提供完整的 ThinkPHP 8 上传控制器、支持类、配置、路由与演示页面
@@ -21,6 +22,7 @@
 ## 文档导航
 
 - [安装与发布](./installation.md)：Composer 安装、发布静态资源、开发检查
+- [配置接口](./configuration.md)：`action=config`、配置项与 JSONP
 - [前端接入](./frontend.md)：编辑器初始化与工具栏控制
 - [上传接口示例](./example-upload.md)：复制示例文件与配置说明
 - [鉴权与自定义上传](./auth.md)：中间件、`auth` 回调与 `upload_handler`

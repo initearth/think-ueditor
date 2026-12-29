@@ -14,6 +14,7 @@ Container::setInstance($app);
 $app->instance('app', $app);
 
 $config = new Config(dirname(__DIR__));
+$config->set(['ueditor' => require dirname(__DIR__) . '/config/ueditor.php']);
 $app->instance('config', $config);
 
 $examples = glob(dirname(__DIR__) . '/examples*/app');

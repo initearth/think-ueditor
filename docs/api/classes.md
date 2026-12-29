@@ -4,7 +4,9 @@
 
 命名空间：`Initearth\ThinkUeditor\`
 
-- `Service`：注册 `Command\Publish` 命令。
+- `Service`：绑定 `Support\Config` 单例，加载配置接口路由，注册 `Command\Publish` 命令。
+- `Support\Config`：加载 `config/ueditor.php` 并递归合并用户配置；`build(): array` 生成 UEditor Plus 前端配置，`isEnabled(): bool` 判断接口开关。
+- `Controller\ConfigController`：`index(Request $request): Response`，仅响应 `action=config`，输出 JSON/JSONP。
 - `Command\Publish`：`ueditor:publish` 命令，支持 `--force`（覆盖并清理过期文件）与 `--target`（自定义目标目录）。
 
 ## 示例上传接口类
