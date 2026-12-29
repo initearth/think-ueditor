@@ -30,14 +30,9 @@
     var toolbars = UEDITOR_CONFIG.toolbars.map(function (row) { return row.slice(); });
     toolbars[toolbars.length - 1].push('filecloud');
 
-    var ue = UE.getEditor('editor', {
+    UE.getEditor('editor', {
         serverUrl: '/ueditor/server',
         toolbars: toolbars
-    });
-
-    // file_cloud.url 为空或未加载 layer 时，点击云上传按钮触发该事件
-    ue.addListener('filecloud', function () {
-        ue.execCommand('insertHtml', '<p>[云上传]</p>');
     });
 </script>
 </body>
