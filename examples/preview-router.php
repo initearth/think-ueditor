@@ -22,6 +22,7 @@ use think\Request;
 
 $exampleDir = __DIR__;
 $assetDir = $exampleDir . '/public/component/ueditor';
+$layuiDir = $exampleDir . '/public/component/layui';
 $storageDir = $exampleDir . '/public/storage';
 
 require_once $exampleDir . '/vendor/autoload.php';
@@ -65,6 +66,10 @@ $serveFile = static function (string $root, string $relative): bool {
         'css' => 'text/css; charset=utf-8',
         'json', 'txt' => 'text/plain; charset=utf-8',
         'svg' => 'image/svg+xml',
+        'woff' => 'font/woff',
+        'woff2' => 'font/woff2',
+        'ttf' => 'font/ttf',
+        'eot' => 'application/vnd.ms-fontobject',
         'png' => 'image/png',
         'jpg', 'jpeg' => 'image/jpeg',
         'gif' => 'image/gif',
@@ -110,6 +115,10 @@ if ($path === '/' || $path === '/ueditor-demo.html') {
 
 if (str_starts_with($path, '/component/ueditor/')) {
     return $serveFile($assetDir, substr($path, strlen('/component/ueditor/')));
+}
+
+if (str_starts_with($path, '/component/layui/')) {
+    return $serveFile($layuiDir, substr($path, strlen('/component/layui/')));
 }
 
 if (str_starts_with($path, '/storage/')) {
