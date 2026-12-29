@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Initearth\ThinkUeditor\Tests\Example;
 
+use think\facade\Config;
+
 class ServerTest extends ExampleTestCase
 {
     public function testConfigActionReturnsFrontendConfig(): void
@@ -83,6 +85,49 @@ class ServerTest extends ExampleTestCase
         self::assertSame('SUCCESS', $data['state']);
         self::assertSame('first.png', $data['original']);
         self::assertFileExists($this->tempDir . $data['url']);
+    }
+
+    public function testUploadUsesThinkUploaderDiskAndRules(): void
+    {
+        $server = $this->makeServer();
+        $file = $this->tempUploadedFile($this->samplePng(), 'photo.png');
+        $response = $server->index($this->makeRequest(['action' => 'uploadimage'], [
+            'upfile' => [
+                'name' => 'photo.png',
+                'type' => 'image/png',
+                'tmp_name' => $file->getPathname(),
+                'error' => 0,
+                'size' => filesize($file->getPathname()),
+            ],
+        ]));
+        $data = json_decode((string) $response->getContent(), true);
+
+        self::assertSame('SUCCESS', $data['state']);
+        self::assertStringStartsWith('/ueditor/image/', $data['url']);
+        self::assertSame('.png', $data['type']);
+        self::assertFileExists($this->tempDir . $data['url']);
+
+        $disk = Config::get('filesystem.disks.ueditor');
+        self::assertSame('initearth', $disk['type']);
+        self::assertSame($this->tempDir, rtrim($disk['root'], '/\\'));
+    }
+
+    public function testUploadRejectsDisallowedExtensionWithThinkUploaderRules(): void
+    {
+        $server = $this->makeServer();
+        $file = $this->tempUploadedFile('<?php echo 1;', 'shell.php');
+        $response = $server->index($this->makeRequest(['action' => 'uploadimage'], [
+            'upfile' => [
+                'name' => 'shell.php',
+                'type' => 'application/x-httpd-php',
+                'tmp_name' => $file->getPathname(),
+                'error' => 0,
+                'size' => filesize($file->getPathname()),
+            ],
+        ]));
+        $data = json_decode((string) $response->getContent(), true);
+
+        self::assertNotSame('SUCCESS', $data['state']);
     }
 
     public function testUploadUsesConfiguredFieldOnly(): void

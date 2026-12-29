@@ -13,6 +13,7 @@ use app\common\ueditor\LocalStorage;
 use app\common\ueditor\Uploader;
 use app\controller\UeditorController;
 use Initearth\ThinkResponse\Service as ResponseService;
+use Initearth\ThinkUploader\Service as UploaderService;
 use Initearth\ThinkUeditor\Support\Responder;
 use think\App;
 use think\Config as ThinkConfig;
@@ -47,6 +48,7 @@ $thinkConfig = new ThinkConfig($rootDir);
 $thinkConfig->set(['ueditor' => require $exampleDir . '/config/ueditor.php']);
 $app->instance('config', $thinkConfig);
 (new ResponseService($app))->register();
+(new UploaderService($app))->register();
 
 $storage = new LocalStorage($config);
 $controller = new UeditorController(

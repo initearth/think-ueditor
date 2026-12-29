@@ -17,7 +17,7 @@
 
 ### `app\controller\UeditorController`
 
-`index(Request $request): Response`：统一入口，依次执行启用检查、action 解析、`auth` 鉴权与分发；顶层捕获异常并输出 UEditor 格式 JSON/JSONP。
+`index(Request $request): Response`：统一入口，依次执行启用检查、action 解析、`auth` 鉴权与分发；顶层捕获异常并输出 UEditor 格式 JSON/JSONP。文件上传与 base64 涂鸦调用 `Initearth\ThinkUploader\Uploader::uploadResult()`，将 `UploadResult` 转换为 UEditor 协议字段；列表与远程抓取仍由 `app\common\ueditor\Uploader` / `Catcher` 提供。
 
 ### `app\common\ueditor\Action`
 

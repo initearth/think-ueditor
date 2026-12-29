@@ -33,6 +33,15 @@
 
 嵌套配置递归合并：关联数组逐键合并，列表（如 `allow_exts`）整体替换。因此只修改 `manager.image.list_size` 不会影响 `manager.file`。
 
+## 文件上传与 think-uploader
+
+示例控制器的文件上传（`uploadimage`、`uploadscrawl`、`uploadvideo`、`uploadaudio`、`uploadfile`）统一调用 `Initearth\ThinkUploader\Uploader::uploadResult()`：
+
+- 本地开发以 `dev-main` 通过 Composer `path` 仓库引入 `../think-uploader`（即 `D:\AiCode\packagist\think-uploader`），CI 会检出同级仓库并建立链接
+- 按 `storage.root` / `storage.url` 动态声明 `filesystem.disks.ueditor`（`type => initearth`），上传目录为 `ueditor/{type}/{date}`
+- `max_size` / `allow_exts` 分别映射为 ThinkPHP `fileSize` / `fileExt` 校验规则，`UploadResult` 转换为 UEditor 协议响应
+- base64 涂鸦解码为临时文件后走同一上传管线；在线列表与远程抓取仍由 `app/common/ueditor/` 提供
+
 ## 自定义云存储
 
 在 `config/ueditor.php` 中配置 `upload_handler`：

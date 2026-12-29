@@ -23,7 +23,7 @@ composer require initearth/think-ueditor
 - 配置复制：`extra.think.config`，生成 `config/ueditor.php`（已存在则不覆盖）
 - 配置接口路由：默认 `/ueditor/server`，仅响应 `action=config`，不处理上传
 
-前端静态资源发布：执行 `php think ueditor:publish`。上传接口由应用自行实现，可直接复制 `examples/` 中的参考实现。
+前端静态资源发布：执行 `php think ueditor:publish`。上传接口由应用自行实现，可直接复制 `examples/` 中的参考实现；示例文件上传使用 `initearth/think-uploader` 的 `Uploader::uploadResult()`，本地开发以 `dev-main` 通过 `path` 仓库引入 `../think-uploader`（`D:\AiCode\packagist\think-uploader`）。
 
 ## 发布静态资源
 

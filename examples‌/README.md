@@ -19,14 +19,26 @@
    composer require initearth/think-ueditor
    php think ueditor:publish
    ```
-2. 按上表复制示例文件到应用中。
-3. 在 `config/ueditor.php` 中配置 `middleware` 或 `auth` 回调，防止接口被匿名调用。
-4. 调整 `storage.root` 与 `storage.url`，确保 Web 服务器映射一致且 `public/storage` 不解析 PHP。
-5. 访问 `/ueditor-demo.html` 验证编辑器上传功能。
+2. 示例的文件上传使用 `initearth/think-uploader` 的 `Uploader::uploadResult()`，需安装该依赖；本地开发已通过 Composer `path` 仓库以 `dev-main` 方式引入 `../think-uploader`（即 `D:\AiCode\packagist\think-uploader`）。
+3. 按上表复制示例文件到应用中，并启用 `Initearth\ThinkUploader\Service`（Composer 服务发现会自动注册）。
+4. 在 `config/ueditor.php` 中配置 `middleware` 或 `auth` 回调，防止接口被匿名调用。
+5. 调整 `storage.root` 与 `storage.url`，确保 Web 服务器映射一致且 `public/storage` 不解析 PHP。
+6. 访问 `/ueditor-demo.html` 验证编辑器上传功能。
 
 ## 支持的 action
 
 `config`、`uploadimage`、`uploadscrawl`、`uploadvideo`、`uploadaudio`、`uploadfile`、`listimage`、`listfile`、`catchimage`（默认关闭）。
+
+## 文件上传实现
+
+控制器将 `image` / `scrawl` / `video` / `audio` / `file` 的上传统一交给 `Initearth\ThinkUploader\Uploader::uploadResult()`：
+
+- 根据 `config/ueditor.php` 的 `storage.root` 与 `storage.url` 动态声明 `filesystem.disks.ueditor`（`type => initearth`）
+- 将 `max_size` 映射为 ThinkPHP `fileSize` 规则，`allow_exts` 映射为 `fileExt` 规则
+- 文件写入 `ueditor/{type}/{date}` 目录，由 `think-uploader` 执行扩展名白名单、可执行后缀拦截与文件头 MIME 嗅探
+- 将 `UploadResult` 中的 `url` / `name` / `origin_name` / `size` 转换为 UEditor 协议所需的 `state` / `url` / `title` / `original` / `type` / `size`
+
+base64 涂鸦先解码为临时文件，再走同一条 `think-uploader` 上传管线；在线列表与远程抓取仍由 `app/common/ueditor/` 中的 `Uploader`、`LocalStorage`、`Catcher` 提供。
 
 ## 自定义云存储
 
@@ -51,6 +63,6 @@
 
 ## 安全说明
 
-- 示例内置扩展名白名单、服务端 MIME 与图片头校验、随机文件名、目录 `realpath` 越界校验、JSONP 回调白名单
+- 上传由 `think-uploader` 提供扩展名白名单、可执行后缀拦截、文件头 MIME 嗅探与不覆盖写入；列表与远程抓取内置目录 `realpath` 越界校验、公网 IP 校验与 JSONP 回调白名单
 - 远程抓取默认关闭，开启后逐跳校验重定向、固定公网 IP、限制响应体积并校验图片内容
 - 生产环境务必配置登录鉴权中间件或 `auth` 回调
