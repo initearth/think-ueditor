@@ -5,6 +5,7 @@
 /build/
 /docs/.vitepress/cache/
 /docs/.vitepress/dist/
+/examples*/public/storage/
 .idea/
 .vscode/
 *.log
