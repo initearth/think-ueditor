@@ -17,4 +17,9 @@
 //   'customimage' => ['title' => '自定义图片', 'image' => '/static/icons/custom.svg'],
 
 return [
+    // 云文件（fileCloud）自定义按钮：默认以文字显示，可改为 content（iconfont 码点）或 image（图标 URL）
+    'filecloud' => [
+        'title' => '云文件',
+        'label' => '云文件',
+    ],
 ];

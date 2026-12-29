@@ -136,6 +136,7 @@ final class Config
             'toolbarShows' => (object) (array) $this->get('toolbar_shows', []),
             'shortcutMenuShows' => (object) (array) $this->get('shortcut_menu_shows', []),
             'toolbarIcons' => (object) (array) $this->get('toolbar_icons', []),
+            'fileCloud' => (object) (array) $this->get('file_cloud', []),
         ];
     }
 

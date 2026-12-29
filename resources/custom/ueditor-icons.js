@@ -62,10 +62,18 @@
                 rules.push(icon + '{' + css + '}');
             }
 
-            if (cfg.title) {
+            if (cfg.title || cfg.label) {
                 var nodes = document.querySelectorAll(selector + ' .edui-body');
                 for (var j = 0; j < nodes.length; j++) {
-                    nodes[j].setAttribute('title', safeValue(cfg.title));
+                    if (cfg.title) {
+                        nodes[j].setAttribute('title', safeValue(cfg.title));
+                    }
+                    if (cfg.label) {
+                        var label = nodes[j].querySelector('.edui-label');
+                        if (label) {
+                            label.textContent = safeValue(cfg.label);
+                        }
+                    }
                 }
             }
         }

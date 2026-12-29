@@ -57,6 +57,18 @@ class ConfigTest extends TestCase
         self::assertSame('插入签名', $build['toolbarIcons']->insertsignature['title']);
     }
 
+    public function testFileCloudConfigIsExposed(): void
+    {
+        $build = (new Config([
+            'file_cloud' => ['title' => '云文件', 'url' => '/cloud'],
+            'toolbar_shows' => ['filecloud' => true],
+        ]))->build();
+
+        self::assertInstanceOf(\stdClass::class, $build['fileCloud']);
+        self::assertSame('/cloud', $build['fileCloud']->url);
+        self::assertTrue((new Config())->build()['toolbarShows']->filecloud);
+    }
+
     public function testDisabledState(): void
     {
         self::assertFalse((new Config(['enable' => false]))->isEnabled());

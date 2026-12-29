@@ -38,7 +38,33 @@ return [
 ];
 ```
 
-`ueditor:publish` 同时发布包内 `resources/custom/ueditor-icons.js` 到 `public/component/ueditor/ueditor-icons.js`，在 `ueditor.all.js` 之后引入即可自动应用图标样式。该脚本与配置位于上游产物目录之外，不会被 `sync-ueditor.yml` 覆盖，也不会被 `--force` 清理。
+`ueditor:publish` 同时发布包内 `resources/custom/ueditor-icons.js` 与 `resources/custom/ueditor-buttons.js` 到 `public/component/ueditor/`。两者位于上游产物目录之外，不会被 `sync-ueditor.yml` 覆盖，也不会被 `--force` 清理。
+
+## 自定义云文件按钮（fileCloud）
+
+包内已提供 `filecloud` 自定义按钮（UEditor 前端会把工具栏按钮名转为小写，因此配置键统一为 `filecloud`）：
+
+- `config/ueditor.php` 的 `file_cloud` 配置（`title` / `url` / `width` / `height`）通过 `fileCloud` 字段下发；`toolbar_shows.filecloud` 控制显隐
+- `config/ueditor-icons.php` 为按钮提供图标或文字标签
+- `ueditor-buttons.js` 通过 `UE.registerUI('filecloud', ...)` 注册按钮：`file_cloud.url` 为空时触发编辑器 `filecloud` 事件，填写后弹出 iframe 对话框
+- 宿主页面需将 `'filecloud'` 加入 `toolbars`（可克隆 `UEDITOR_CONFIG.toolbars` 后追加），并按如下顺序引入脚本：
+
+```html
+<script src="/component/ueditor/ueditor.config.js"></script>
+<script src="/component/ueditor/ueditor.all.js"></script>
+<script src="/component/ueditor/ueditor-icons.js"></script>
+<script src="/component/ueditor/ueditor-buttons.js"></script>
+<script>
+var toolbars = UEDITOR_CONFIG.toolbars.map(function (row) { return row.slice(); });
+toolbars[toolbars.length - 1].push('filecloud');
+var ue = UE.getEditor('editor', { serverUrl: '/ueditor/server', toolbars: toolbars });
+ue.addListener('filecloud', function () {
+    // 打开自定义云文件选择器，选中后调用 ue.execCommand('insertHtml', html)
+});
+</script>
+```
+
+示例页 `examples/public/ueditor-demo.html` 可直接参考。
 
 ## 配置合并
 

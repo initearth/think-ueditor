@@ -17,11 +17,21 @@
 <script src="/component/ueditor/ueditor.config.js"></script>
 <script src="/component/ueditor/ueditor.all.js"></script>
 <script src="/component/ueditor/ueditor-icons.js"></script>
+<script src="/component/ueditor/ueditor-buttons.js"></script>
 
 <script id="editor" type="text/plain" style="height:500px"></script>
 <script>
+    var toolbars = UEDITOR_CONFIG.toolbars.map(function (row) { return row.slice(); });
+    toolbars[toolbars.length - 1].push('filecloud');
+
     var ue = UE.getEditor('editor', {
-        serverUrl: '/ueditor/server'
+        serverUrl: '/ueditor/server',
+        toolbars: toolbars
+    });
+
+    // file_cloud.url 为空时，点击云文件按钮触发该事件；配置 url 后改为弹出 iframe 对话框
+    ue.addListener('filecloud', function () {
+        ue.execCommand('insertHtml', '<p>[云文件]</p>');
     });
 </script>
 </body>

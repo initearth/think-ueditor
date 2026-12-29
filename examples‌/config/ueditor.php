@@ -1,125 +1,180 @@
 <?php
 
-// 示例配置：将本文件复制到 ThinkPHP 应用的 config/ueditor.php 后按需调整。
+// 前端配置接口配置：仅用于向 UEditor Plus 下发 config，本包不处理上传请求。
+// 上传接口示例见 examples/ 目录。
 
 return [
-    // 是否启用 UEditor 后端接口，关闭后所有请求直接返回“接口已关闭”
+    // 是否启用配置接口，关闭后返回“UEditor 接口已关闭”
     'enable' => true,
 
-    // 接口路由地址，前端 serverUrl 需与此保持一致；设为空字符串则不自动注册路由
+    // 配置接口路由地址，前端 serverUrl 需与此保持一致；设为空字符串则不自动注册路由
     'route' => '/ueditor/server',
 
     // 接口路由中间件，例如 [\app\middleware\AdminAuth::class]，留空表示不鉴权
     'middleware' => [],
 
-    // 授权回调，签名 function (\think\Request $request): bool，必须返回 true 才允许访问
-    // 应用于除 config 之外的所有 action（上传、列表、远程抓取）
-    // 未登录用户禁止访问时，可配置为 [\app\common\UeditorAuth::class, 'check']
-    'auth' => null,
-
-    // 自定义上传处理器，签名 function (\app\common\ueditor\UploadFile $file): array
-    // 返回 UEditor 标准响应数组（至少包含 state 与 url），用于接入 OSS、COS、七牛等云存储
-    // 文件与 base64 涂鸦统一走此处理器；配置后本地存储逻辑不再执行
-    'upload_handler' => null,
-
-    // 本地存储配置
-    'storage' => [
-        // 存储根目录，留空表示 public/storage；必须是可写的绝对路径或相对应用根目录的路径
-        'root' => '',
-        // 资源访问 URL 前缀，需与 Web 服务器的实际映射一致
-        'url' => '/storage',
-        // 按日期分目录的格式，例如 Ymd 生成 20261107
-        'date_format' => 'Ymd',
-    ],
-
-    // 图片上传
+    // 图片上传前端配置（实际上传由应用实现，参见 examples/）
     'image' => [
-        // UEditor 前端请求的 action 名称
         'action' => 'uploadimage',
-        // 文件字段名
         'field' => 'upfile',
-        // 允许的最大字节数，默认 10MB
         'max_size' => 10 * 1024 * 1024,
-        // 允许的扩展名，必须带点且小写
         'allow_exts' => ['.jpg', '.jpeg', '.png', '.gif', '.webp', '.bmp'],
-        // 资源 URL 前缀，用于 CDN；留空表示使用 storage.url
-        'url_prefix' => '',
-        // 前端插入后的对齐方式：none、left、right、center
         'insert_align' => 'none',
-        // 前端是否启用图片压缩
         'compress_enable' => true,
-        // 压缩后的最大边长
         'compress_border' => 5000,
     ],
 
-    // 涂鸦上传
+    // 涂鸦上传前端配置
     'scrawl' => [
         'action' => 'uploadscrawl',
         'field' => 'upfile',
         'max_size' => 10 * 1024 * 1024,
-        'allow_exts' => ['.png', '.jpg', '.jpeg'],
-        'url_prefix' => '',
         'insert_align' => 'none',
     ],
 
-    // 视频上传
+    // 视频上传前端配置
     'video' => [
         'action' => 'uploadvideo',
         'field' => 'upfile',
         'max_size' => 100 * 1024 * 1024,
         'allow_exts' => ['.mp4', '.webm', '.ogg', '.mov'],
-        'url_prefix' => '',
     ],
 
-    // 音频上传
+    // 音频上传前端配置
     'audio' => [
         'action' => 'uploadaudio',
         'field' => 'upfile',
         'max_size' => 50 * 1024 * 1024,
         'allow_exts' => ['.mp3', '.wav', '.ogg', '.m4a'],
-        'url_prefix' => '',
     ],
 
-    // 附件上传
+    // 附件上传前端配置
     'file' => [
         'action' => 'uploadfile',
         'field' => 'upfile',
         'max_size' => 50 * 1024 * 1024,
         'allow_exts' => ['.zip', '.rar', '.7z', '.pdf', '.doc', '.docx', '.xls', '.xlsx', '.ppt', '.pptx', '.txt'],
-        'url_prefix' => '',
     ],
 
-    // 远程图片抓取，存在 SSRF 风险，默认关闭
-    // 开启后仅允许公网 HTTP/HTTPS 地址，逐跳校验重定向并固定已校验的 IP，且限制响应体积
+    // 远程图片抓取前端配置
     'catcher' => [
-        // 是否启用抓取
-        'enable' => false,
         'action' => 'catchimage',
         'field' => 'source',
         'max_size' => 10 * 1024 * 1024,
         'allow_exts' => ['.jpg', '.jpeg', '.png', '.gif', '.webp'],
-        'url_prefix' => '',
     ],
 
-    // 在线管理与文件列表，请求 size 会被限制在 1~100
+    // 在线管理与文件列表前端配置
     'manager' => [
         'image' => [
             'action' => 'listimage',
             'list_size' => 20,
             'allow_exts' => ['.jpg', '.jpeg', '.png', '.gif', '.webp', '.bmp'],
-            'url_prefix' => '',
             'insert_align' => 'none',
         ],
         'file' => [
             'action' => 'listfile',
             'list_size' => 20,
             'allow_exts' => ['.zip', '.rar', '.7z', '.pdf', '.doc', '.docx', '.xls', '.xlsx', '.ppt', '.pptx', '.txt'],
-            'url_prefix' => '',
         ],
     ],
 
-    // UEditor Plus 工具栏显示项，例如 ['ai' => true] 显示 AI 按钮
-    'toolbar_shows' => [],
+    // 自定义云文件按钮（fileCloud，前端按钮名统一小写为 filecloud）
+    // url 留空时点击按钮触发编辑器 filecloud 事件，由宿主页面监听处理；填写后弹出 iframe 对话框
+    'file_cloud' => [
+        'title' => '云文件',
+        'url' => '',
+        'width' => 800,
+        'height' => 500,
+    ],
+
+    // UEditor Plus 工具栏显示项，true 显示、false 隐藏（与 ueditor.config.js 的 toolbars 按钮名一一对应）
+    'toolbar_shows' => [
+        'fullscreen' => true,                    // 全屏
+        'source' => true,                        // 源代码
+        'undo' => true,                          // 撤销
+        'redo' => true,                          // 重做
+        'bold' => true,                          // 加粗
+        'italic' => true,                        // 斜体
+        'underline' => true,                     // 下划线
+        'fontborder' => false,                    // 字符边框
+        'strikethrough' => false,                 // 删除线
+        'superscript' => false,                   // 上标
+        'subscript' => false,                     // 下标
+        'removeformat' => true,                  // 清除格式
+        'formatmatch' => true,                   // 格式刷
+        'autotypeset' => true,                   // 自动排版
+        'blockquote' => false,                    // 引用
+        'pasteplain' => false,                    // 纯文本粘贴模式
+        'forecolor' => true,                     // 字体颜色
+        'backcolor' => false,                     // 背景色
+        'insertorderedlist' => false,             // 有序列表
+        'insertunorderedlist' => false,           // 无序列表
+        'selectall' => true,                     // 全选
+        'cleardoc' => false,                      // 清空文档
+        'rowspacingtop' => false,                 // 段前距
+        'rowspacingbottom' => false,              // 段后距
+        'lineheight' => false,                    // 行间距
+        'letterspacing' => false,                 // 字间距
+        'customstyle' => false,                   // 自定义标题
+        'paragraph' => true,                     // 段落格式
+        'fontfamily' => true,                    // 字体
+        'fontsize' => true,                      // 字号
+        'directionalityltr' => false,             // 从左向右输入
+        'directionalityrtl' => false,             // 从右向左输入
+        'indent' => true,                        // 首行缩进
+        'justifyleft' => true,                   // 居左对齐
+        'justifycenter' => true,                 // 居中对齐
+        'justifyright' => true,                  // 居右对齐
+        'justifyjustify' => true,                // 两端对齐
+        'touppercase' => false,                   // 字母大写
+        'tolowercase' => false,                   // 字母小写
+        'link' => false,                          // 超链接
+        'unlink' => false,                        // 取消链接
+        'anchor' => false,                        // 锚点
+        'imagenone' => false,                     // 图片默认（无浮动）
+        'imageleft' => false,                     // 图片左浮动
+        'imagecenter' => false,                   // 图片居中
+        'imageright' => false,                    // 图片右浮动
+        'simpleupload' => false,                  // 单图上传
+        'insertimage' => false,                   // 多图上传
+        'emotion' => false,                       // 表情
+        'scrawl' => false,                        // 涂鸦
+        'insertvideo' => false,                   // 视频
+        'insertaudio' => false,                   // 音频
+        'attachment' => false,                    // 附件
+        'insertframe' => false,                   // 插入 Iframe
+        'insertcode' => false,                    // 插入代码
+        'pagebreak' => false,                     // 分页
+        'template' => false,                      // 模板
+        'background' => false,                    // 背景
+        'formula' => false,                       // 公式
+        'horizontal' => false,                    // 分隔线
+        'date' => false,                          // 日期
+        'time' => false,                          // 时间
+        'spechars' => false,                      // 特殊字符
+        'wordimage' => false,                     // Word 图片转存
+        'inserttable' => false,                   // 插入表格
+        'deletetable' => false,                   // 删除表格
+        'insertparagraphbeforetable' => false,    // 表格前插入行
+        'insertrow' => false,                     // 前插入行
+        'deleterow' => false,                     // 删除行
+        'insertcol' => false,                     // 前插入列
+        'deletecol' => false,                     // 删除列
+        'mergecells' => false,                    // 合并多个单元格
+        'mergeright' => false,                    // 右合并单元格
+        'mergedown' => false,                     // 下合并单元格
+        'splittocells' => false,                  // 完全拆分单元格
+        'splittorows' => false,                   // 拆分成行
+        'splittocols' => false,                   // 拆分成列
+        'print' => false,                         // 打印
+        'preview' => false,                       // 预览
+        'searchreplace' => false,                 // 查询替换
+        'contentimport' => false,                 // 导入内容
+        'ai' => true,                            // AI 智能助手
+        'help' => false,                          // 帮助
+        'filecloud' => true,                      // 云文件（自定义按钮 fileCloud）
+    ],
 
     // UEditor Plus 右键菜单显示项
     'shortcut_menu_shows' => [],
