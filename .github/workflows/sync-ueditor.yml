@@ -16,7 +16,7 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     env:
-      VARIANT: dist-min
+      VARIANT: dist
       ASSET_DIR: resources/assets/ueditor
     steps:
       - uses: actions/checkout@v4

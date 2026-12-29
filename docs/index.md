@@ -15,7 +15,7 @@ hero:
 
 features:
   - title: 静态资源开箱即用
-    details: 内置 UEditor Plus 4.5.0（dist-min）前端产物，一条命令发布到 public/component/ueditor。
+    details: 内置 UEditor Plus 4.5.0（dist）前端产物，一条命令发布到 public/component/ueditor。
   - title: 发布即同步
     details: --force 覆盖并清理上游已删除的过期文件，--target 支持自定义输出目录。
   - title: 配置接口内置

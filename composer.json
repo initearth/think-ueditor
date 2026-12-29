@@ -55,7 +55,7 @@
     "extra": {
         "ueditor-plus": {
             "version": "4.5.0",
-            "variant": "dist-min"
+            "variant": "dist"
         },
         "think": {
             "services": [

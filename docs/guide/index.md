@@ -19,7 +19,7 @@
 - PHP >= 8.4（`Publish` 命令仅需基础扩展；示例上传接口需要 `fileinfo`、`json`、`mbstring`、`curl`）
 - ThinkPHP 8.1+
 - `initearth/think-response` ^9.0（随包依赖自动安装）
-- 前端产物：UEditor Plus 4.5.0（`dist-min`）
+- 前端产物：UEditor Plus 4.5.0（`dist`）
 
 ## 文档导航
 

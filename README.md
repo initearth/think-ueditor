@@ -9,7 +9,7 @@ UEditor Plus 的 ThinkPHP 8 集成包，内置前端产物、配置接口（`act
 - PHP >= 8.4
 - ThinkPHP 8.1+
 - `initearth/think-response` ^9.0（随 Composer 依赖自动安装，用于统一响应输出）
-- UEditor Plus 前端产物版本 4.5.0（dist-min）
+- UEditor Plus 前端产物版本 4.5.0（dist）
 
 ## 安装
 
@@ -94,7 +94,7 @@ var ue = UE.getEditor('editor', {
 
 ## 自动同步上游
 
-`.github/workflows/sync-ueditor.yml` 每天检查 UEditor Plus 的最新正式版 Release，下载 `dist-min.zip`，铺平到 `resources/assets/ueditor`，更新版本号并打同名 tag。Packagist 安装 GitHub App 或配置 webhook 后即可自动收录新版本。
+`.github/workflows/sync-ueditor.yml` 每天检查 UEditor Plus 的最新正式版 Release，下载 `dist.zip`，铺平到 `resources/assets/ueditor`，更新版本号并打同名 tag。Packagist 安装 GitHub App 或配置 webhook 后即可自动收录新版本。
 
 - 不跟随 `snapshot` 快照
 - 产物必须提交进 tag 指向的 commit，Composer 不会下载 Release 附件
