@@ -29,9 +29,9 @@
         toolbars: toolbars
     });
 
-    // file_cloud.url 为空时，点击云文件按钮触发该事件；配置 url 后改为弹出 iframe 对话框
+    // file_cloud.url 为空时，点击云上传按钮触发该事件；配置 url 后改为弹出 iframe 对话框
     ue.addListener('filecloud', function () {
-        ue.execCommand('insertHtml', '<p>[云文件]</p>');
+        ue.execCommand('insertHtml', '<p>[云上传]</p>');
     });
 </script>
 </body>

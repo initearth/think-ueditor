@@ -60,7 +60,7 @@ class ConfigTest extends TestCase
     public function testFileCloudConfigIsExposed(): void
     {
         $build = (new Config([
-            'file_cloud' => ['title' => '云文件', 'url' => '/cloud'],
+            'file_cloud' => ['title' => '云上传', 'url' => '/cloud'],
             'toolbar_shows' => ['filecloud' => true],
         ]))->build();
 

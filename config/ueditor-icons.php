@@ -17,9 +17,9 @@
 //   'customimage' => ['title' => '自定义图片', 'image' => '/static/icons/custom.svg'],
 
 return [
-    // 云文件（fileCloud）自定义按钮：默认以文字显示，可改为 content（iconfont 码点）或 image（图标 URL）
+    // 云上传（fileCloud）自定义按钮：使用独立图片图标（由 ueditor:publish 发布到 /component/ueditor/icons/）
     'filecloud' => [
-        'title' => '云文件',
-        'label' => '云文件',
+        'title' => '云上传',
+        'image' => '/component/ueditor/icons/cloud-upload.svg',
     ],
 ];

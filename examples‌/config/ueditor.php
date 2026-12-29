@@ -79,10 +79,10 @@ return [
         ],
     ],
 
-    // 自定义云文件按钮（fileCloud，前端按钮名统一小写为 filecloud）
+    // 自定义云上传按钮（fileCloud，前端按钮名统一小写为 filecloud）
     // url 留空时点击按钮触发编辑器 filecloud 事件，由宿主页面监听处理；填写后弹出 iframe 对话框
     'file_cloud' => [
-        'title' => '云文件',
+        'title' => '云上传',
         'url' => '',
         'width' => 800,
         'height' => 500,
@@ -173,7 +173,7 @@ return [
         'contentimport' => false,                 // 导入内容
         'ai' => true,                            // AI 智能助手
         'help' => false,                          // 帮助
-        'filecloud' => true,                      // 云文件（自定义按钮 fileCloud）
+        'filecloud' => true,                      // 云上传（自定义按钮 fileCloud）
     ],
 
     // UEditor Plus 右键菜单显示项

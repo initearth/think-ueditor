@@ -1,6 +1,6 @@
 /*!
  * UEditor Plus 自定义工具栏按钮
- * 注册 fileCloud（前端按钮名统一小写为 filecloud）。
+ * 注册云上传按钮 fileCloud（前端按钮名统一小写为 filecloud），图标来自 config/ueditor-icons.php。
  * 在 ueditor.all.js 之后、UE.getEditor() 之前引入；按钮名需同时加入 toolbars 与 toolbarShows。
  *
  * 点击行为：
@@ -18,7 +18,7 @@
 
     UE.registerUI('filecloud', function (editor, uiName) {
         var opt = editor.options.fileCloud || {};
-        var title = opt.title || '云文件';
+        var title = opt.title || '云上传';
         var url = typeof opt.url === 'string' ? opt.url.trim() : '';
         var width = Math.max(200, Math.min(1600, Number(opt.width) || 800));
         var height = Math.max(200, Math.min(1200, Number(opt.height) || 500));
@@ -26,8 +26,7 @@
         return new UE.ui.Button({
             name: uiName,
             title: title,
-            showText: true,
-            label: title,
+            showText: false,
             onclick: function () {
                 if (url !== '' && /^(https?:\/\/|\/)/i.test(url)) {
                     new UE.ui.Dialog({
