@@ -10,7 +10,7 @@
             "role": "Developer"
         }
     ],
-    "description": "UEditor Plus 的 ThinkPHP 8 配置文件包",
+    "description": "UEditor Plus 的 ThinkPHP 8 配置与云上传按钮扩展包",
     "type": "library",
     "license": "Apache-2.0",
     "keywords": [
@@ -28,8 +28,16 @@
         "php": ">=8.4",
         "topthink/framework": "^8.1"
     },
+    "autoload": {
+        "psr-4": {
+            "Initearth\\ThinkUeditor\\": "src/"
+        }
+    },
     "scripts": {
-        "lint": "php -l config/ueditor.php",
+        "lint": [
+            "php -l config/ueditor.php",
+            "php -l src/Service.php"
+        ],
         "check": [
             "@composer validate --strict",
             "@lint"
@@ -39,7 +47,10 @@
         "think": {
             "config": {
                 "ueditor": "config/ueditor.php"
-            }
+            },
+            "services": [
+                "Initearth\\ThinkUeditor\\Service"
+            ]
         }
     },
     "config": {

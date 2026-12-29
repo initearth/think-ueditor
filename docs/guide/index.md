@@ -1,6 +1,6 @@
 # 简介
 
-`initearth/think-ueditor` 是 [UEditor Plus](https://github.com/modstart-lib/ueditor-plus) 的 ThinkPHP 8 **配置文件包**。包内仅包含 `config/ueditor.php`，安装时由 ThinkPHP 复制到应用配置目录；所有接口实现与前端资源均不属于本包。
+`initearth/think-ueditor` 是 [UEditor Plus](https://github.com/modstart-lib/ueditor-plus) 的 ThinkPHP 8 **配置与前端资源包**。安装时由 ThinkPHP 复制 `config/ueditor.php`，并通过服务自动把 UEditor Plus `dist` 发布到 `public/component/ueditor/`、把 `filecloud` 按钮插件发布到 `public/theme/ueditor/js/`；上传接口与 layui 不属于本包。
 
 `examples/` 提供完全隔离的独立示例项目，使用 `initearth/think-uploader`、`initearth/think-response`，并将静态资源放在 `public/component/ueditor`。
 

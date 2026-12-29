@@ -15,8 +15,7 @@ final class Config
     /** @param array<string, mixed> $userConfig */
     public function __construct(array $userConfig = [], private readonly ?string $rootPath = null)
     {
-        $frontend = require dirname(__DIR__, 3) . '/config/ueditor.php';
-        $default = self::mergeRecursive(self::serverDefaults(), $frontend);
+        $default = self::mergeRecursive(self::serverDefaults(), self::frontend());
         $this->values = self::mergeRecursive($default, $userConfig);
         $this->actions = [
             'config' => Action::Config,
@@ -29,6 +28,15 @@ final class Config
             (string) $this->get('manager.file.action') => Action::ListFile,
             (string) $this->get('catcher.action') => Action::CatchImage,
         ];
+    }
+
+    /** @return array<string, mixed> */
+    public static function frontend(): array
+    {
+        /** @var array<string, mixed> $config */
+        $config = require dirname(__DIR__, 3) . '/config/ueditor.php';
+
+        return $config;
     }
 
     public function get(string $key, mixed $default = null): mixed

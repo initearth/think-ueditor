@@ -35,7 +35,7 @@ var ue = UE.getEditor('editor', {
 });
 ```
 
-自定义按钮脚本与图标运行时由宿主页面自行实现（示例项目合并为单个 `ueditor-buttons.js`），后端只提供 `toolbarIcons` 与 `fileCloud` 配置。
+包内已提供 `public/theme/ueditor/js/ueditor-buttons.js`（单文件包含 `toolbarIcons` 图标运行时与 `filecloud` 按钮注册），在 `ueditor.all.js` 之后引入即可；额外样式放在 `public/theme/ueditor/css/`。宿主页面需自行加载 layui 并提供 `window.layer`。
 
 ## 浏览器缓存
 

@@ -11,6 +11,7 @@ use app\common\ueditor\Catcher;
 use app\common\ueditor\Config;
 use app\common\ueditor\LocalStorage;
 use app\common\ueditor\Responder;
+use app\controller\ConfigController;
 use app\controller\UeditorController;
 use Initearth\ThinkResponse\Service as ResponseService;
 use Initearth\ThinkUploader\Service as UploaderService;
@@ -18,10 +19,12 @@ use think\App;
 use think\Config as ThinkConfig;
 use think\Container;
 use think\Request;
+use think\Response;
 
 $exampleDir = __DIR__;
 $assetDir = $exampleDir . '/public/component/ueditor';
 $layuiDir = $exampleDir . '/public/component/layui';
+$themeDir = $exampleDir . '/public/theme/ueditor';
 $storageDir = $exampleDir . '/public/storage';
 
 require_once $exampleDir . '/vendor/autoload.php';
@@ -89,27 +92,7 @@ $serveFile = static function (string $root, string $relative): bool {
     return true;
 };
 
-if ($path === '/ueditor/config.js') {
-    $frontend = require $exampleDir . '/config/ueditor.php';
-    $json = json_encode(
-        $frontend,
-        JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP
-    );
-    header('Content-Type: application/javascript; charset=utf-8');
-    header('X-Content-Type-Options: nosniff');
-    echo 'window.UEDITOR_CONFIG = Object.assign(window.UEDITOR_CONFIG || {}, ' . $json . ');';
-
-    return true;
-}
-
-if ($path === '/ueditor/server') {
-    $request = (new Request())
-        ->withServer($_SERVER)
-        ->withGet($_GET)
-        ->withPost($_POST)
-        ->withFiles($_FILES);
-
-    $response = $controller->index($request);
+$sendResponse = static function (Response $response): bool {
     http_response_code($response->getCode());
 
     foreach ($response->getHeader() as $name => $value) {
@@ -119,6 +102,20 @@ if ($path === '/ueditor/server') {
     echo $response->getContent();
 
     return true;
+};
+
+if ($path === '/ueditor/config.php') {
+    return $sendResponse((new ConfigController($config))->index());
+}
+
+if ($path === '/ueditor/server') {
+    $request = (new Request())
+        ->withServer($_SERVER)
+        ->withGet($_GET)
+        ->withPost($_POST)
+        ->withFiles($_FILES);
+
+    return $sendResponse($controller->index($request));
 }
 
 if ($path === '/' || $path === '/ueditor-demo.html') {
@@ -131,6 +128,10 @@ if (str_starts_with($path, '/component/ueditor/')) {
 
 if (str_starts_with($path, '/component/layui/')) {
     return $serveFile($layuiDir, substr($path, strlen('/component/layui/')));
+}
+
+if (str_starts_with($path, '/theme/ueditor/')) {
+    return $serveFile($themeDir, substr($path, strlen('/theme/ueditor/')));
 }
 
 if (str_starts_with($path, '/storage/')) {

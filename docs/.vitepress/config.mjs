@@ -11,7 +11,7 @@ export default defineConfig({
   base,
   lang: 'zh-CN',
   title: 'think-ueditor',
-  description: 'UEditor Plus 的 ThinkPHP 8 配置文件包，示例项目完全隔离',
+  description: 'UEditor Plus 的 ThinkPHP 8 配置与云上传按钮扩展包',
   cleanUrls: true,
   lastUpdated: false,
   ignoreDeadLinks: false,
@@ -24,7 +24,7 @@ export default defineConfig({
     ['meta', { property: 'og:title', content: 'think-ueditor' }],
     ['meta', {
       property: 'og:description',
-      content: 'UEditor Plus 的 ThinkPHP 8 配置文件包，示例项目完全隔离',
+      content: 'UEditor Plus 的 ThinkPHP 8 配置与云上传按钮扩展包',
     }],
   ],
 

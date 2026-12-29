@@ -30,6 +30,12 @@ jobs:
       - name: Verify example config matches package config
         run: cmp -s config/ueditor.php examples/config/ueditor.php
 
+      - name: Verify example button script matches package asset
+        run: cmp -s assets/theme/js/ueditor-buttons.js examples/public/theme/ueditor/js/ueditor-buttons.js
+
+      - name: Verify example UEditor dist matches package asset
+        run: diff -rq assets/ueditor examples/public/component/ueditor
+
       - name: Verify config structure
         run: |
           php -r '

@@ -2,7 +2,7 @@
 
 ## 安装后没有接口和静态资源
 
-本包仅提供 `config/ueditor.php` 配置文件，不包含 PHP 接口代码、服务注册或前端静态资源。请自行实现 `action=config` 与上传等接口，或运行仓库中的 `examples/` 独立项目作为参考。
+本包提供 `config/ueditor.php`、UEditor Plus `dist` 与 `ueditor-buttons.js`（`filecloud` 按钮及图标运行时），不包含上传接口或 layui。ThinkPHP 服务把 `dist` 发布到 `public/component/ueditor/`、把插件发布到 `public/theme/ueditor/js/`（样式目录 `public/theme/ueditor/css/`）；请自行实现 `action=config` 与上传等接口，或运行仓库中的 `examples/` 独立项目作为参考。
 
 ## 配置文件未生成
 

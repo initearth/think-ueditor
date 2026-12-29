@@ -1,6 +1,6 @@
 # think-ueditor
 
-UEditor Plus 的 ThinkPHP 8 **配置文件包**。本包仅提供 `config/ueditor.php`，通过 `extra.think.config` 安装时复制到应用，不包含任何 PHP 代码、上传接口或前端静态资源。
+UEditor Plus 的 ThinkPHP 8 **配置与前端资源包**。内置 UEditor Plus `dist`（来自 GitHub snapshot `dist.zip`）与 `filecloud` 按钮插件，通过 ThinkPHP 服务自动发布到应用 `public/` 目录；不包含上传接口或 layui。
 
 [在线文档](https://initearth.github.io/think-ueditor/) · [GitHub](https://github.com/initearth/think-ueditor)
 
@@ -15,7 +15,12 @@ UEditor Plus 的 ThinkPHP 8 **配置文件包**。本包仅提供 `config/uedito
 composer require initearth/think-ueditor
 ```
 
-安装后 ThinkPHP 通过 `extra.think.config` 自动复制 `config/ueditor.php` 到应用配置目录（已存在则不覆盖）。应用需自行实现 `action=config` 下发与上传等接口，或参考独立的 `examples/` 项目。
+安装后 ThinkPHP 通过 `extra.think.config` 复制 `config/ueditor.php` 到应用配置目录，并通过 `extra.think.services` 注册 `Initearth\ThinkUeditor\Service`，自动发布：
+
+- `assets/ueditor/`（GitHub snapshot `dist.zip`）→ `public/component/ueditor/`
+- `assets/theme/js/ueditor-buttons.js`（`filecloud` 插件）→ `public/theme/ueditor/js/ueditor-buttons.js`
+
+已存在的文件不覆盖；删除目标文件或 `public/component/ueditor/ueditor.all.js` 后，下次启动会重新发布。应用需自行实现 `action=config` 下发、上传接口及宿主 layui 的加载（本包不引入 layui），或参考独立的 `examples/` 项目。
 
 ## 配置项
 
@@ -41,7 +46,7 @@ composer require initearth/think-ueditor
 
 - `initearth/think-uploader`：`dev-main`，通过 `path` 仓库引入 `../../think-uploader`（`D:\AiCode\packagist\think-uploader`），文件上传与 base64 涂鸦调用 `Uploader::uploadResult()`
 - `initearth/think-response`：`^9.0`，统一响应构建，配合 `UeditorFormatter` / `Responder` 输出 UEditor Plus 原生顶层 JSON/JSONP
-- 前端静态资源位于 `examples/public/component/ueditor`（UEditor Plus 4.5.0 `dist` 与自定义按钮脚本）
+- 前端静态资源：`examples/public/component/ueditor`（UEditor Plus `dist`）与 `examples/public/theme/ueditor/js/ueditor-buttons.js`（`filecloud` 插件），CSS 扩展放 `examples/public/theme/ueditor/css/`
 
 ```bash
 cd examples
@@ -57,7 +62,7 @@ php -S 127.0.0.1:8100 preview-router.php
 composer check
 ```
 
-依次执行 `composer validate --strict` 与 `php -l config/ueditor.php`。
+依次执行 `composer validate --strict` 与 `config/ueditor.php`、`src/Service.php` 的语法检查。
 
 ## 许可证
 

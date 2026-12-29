@@ -1,6 +1,6 @@
 # 配置文件
 
-本包仅提供 `config/ueditor.php`，安装时复制到应用配置目录（已存在则不覆盖）。配置键名与 UEditor Plus 4.5.0 的 `ueditor.config.js`（`window.UEDITOR_CONFIG`）一一对应，可直接 `json_encode` 下发，或由应用按需覆盖。
+本包提供 `config/ueditor.php`（安装时复制到应用配置目录，已存在则不覆盖）、UEditor Plus `dist` 与自动发布到 `public/theme/ueditor/js/ueditor-buttons.js` 的云上传按钮插件。配置键名与 UEditor Plus 的 `ueditor.config.js`（`window.UEDITOR_CONFIG`）一一对应，可直接 `json_encode` 下发，或由应用按需覆盖。
 
 ## 主要配置项
 
@@ -43,6 +43,6 @@
 ],
 ```
 
-`fileCloud` 默认指向 `/layer/test/1.html`，示例项目中的 `ueditor-buttons.js` 通过 `UE.registerUI('filecloud', ...)` 读取 `editor.options.fileCloud` 并调用宿主已加载的 layui `layer.open` 打开 iframe；本包不包含任何按钮脚本或 layui。
+`fileCloud` 默认指向 `/layer/test/1.html`。本包发布的 `public/theme/ueditor/js/ueditor-buttons.js` 同时负责 `toolbarIcons` 图标应用与 `UE.registerUI('filecloud', ...)` 按钮注册，点击时读取 `editor.options.fileCloud` 并调用宿主已加载的 layui `layer.open` 打开 iframe；额外样式可放 `public/theme/ueditor/css/`。本包不引入 layui，目标文件已存在时不覆盖。
 
 上传 action、鉴权与存储等服务端配置不属于 `UEDITOR_CONFIG`，由应用接口实现，参见独立的 `examples/app/common/ueditor/Config.php`。
