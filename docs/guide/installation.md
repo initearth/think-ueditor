@@ -11,6 +11,7 @@ composer require initearth/think-ueditor
 - 服务注册：`extra.think.services`（注册配置服务与 `ueditor:publish` 命令）
 - 配置复制：`extra.think.config`，生成 `config/ueditor.php`（已存在则不覆盖）
 - 配置接口路由：默认 `/ueditor/server`，仅响应 `action=config`，不处理上传
+- 依赖的 `initearth/think-response` 自动注册统一响应服务（不会接管宿主异常处理器）
 
 上传接口请复制 `examples/` 中的参考实现到应用。
 

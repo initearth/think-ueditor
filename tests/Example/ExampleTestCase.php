@@ -9,7 +9,9 @@ use app\common\ueditor\Config;
 use app\common\ueditor\LocalStorage;
 use app\common\ueditor\Uploader;
 use app\controller\UeditorController;
+use Initearth\ThinkUeditor\Support\Responder;
 use Initearth\ThinkUeditor\Tests\TestCase;
+use think\Container;
 
 abstract class ExampleTestCase extends TestCase
 {
@@ -38,6 +40,6 @@ abstract class ExampleTestCase extends TestCase
     {
         [$config, , $uploader, $catcher] = $this->makeServices($user);
 
-        return new UeditorController($config, $uploader, $catcher);
+        return new UeditorController($config, $uploader, $catcher, Container::getInstance()->make(Responder::class));
     }
 }

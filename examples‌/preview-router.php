@@ -12,6 +12,11 @@ use app\common\ueditor\Config;
 use app\common\ueditor\LocalStorage;
 use app\common\ueditor\Uploader;
 use app\controller\UeditorController;
+use Initearth\ThinkResponse\Service as ResponseService;
+use Initearth\ThinkUeditor\Support\Responder;
+use think\App;
+use think\Config as ThinkConfig;
+use think\Container;
 use think\Request;
 
 $exampleDir = __DIR__;
@@ -35,8 +40,21 @@ $config = new Config([
     ],
 ], $exampleDir);
 
+$app = new App($rootDir);
+Container::setInstance($app);
+$app->instance('app', $app);
+$thinkConfig = new ThinkConfig($rootDir);
+$thinkConfig->set(['ueditor' => require $exampleDir . '/config/ueditor.php']);
+$app->instance('config', $thinkConfig);
+(new ResponseService($app))->register();
+
 $storage = new LocalStorage($config);
-$controller = new UeditorController($config, new Uploader($config, $storage), new Catcher($config, $storage));
+$controller = new UeditorController(
+    $config,
+    new Uploader($config, $storage),
+    new Catcher($config, $storage),
+    $app->make(Responder::class)
+);
 
 $path = rawurldecode((string) parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH));
 

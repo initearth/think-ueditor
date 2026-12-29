@@ -9,7 +9,7 @@ use app\common\ueditor\Catcher;
 use app\common\ueditor\Config;
 use app\common\ueditor\UploadFile;
 use app\common\ueditor\Uploader;
-use JsonException;
+use Initearth\ThinkUeditor\Support\Responder;
 use think\file\UploadedFile;
 use think\Request;
 use think\Response;
@@ -21,6 +21,7 @@ final class UeditorController
         private readonly Config $config,
         private readonly Uploader $uploader,
         private readonly Catcher $catcher,
+        private readonly Responder $responder,
     ) {
     }
 
@@ -29,29 +30,29 @@ final class UeditorController
         try {
             return $this->dispatch($request);
         } catch (Throwable) {
-            return $this->result(['state' => '服务器处理失败'], $request);
+            return $this->responder->state('服务器处理失败', $request);
         }
     }
 
     private function dispatch(Request $request): Response
     {
         if ($this->config->get('enable', true) !== true) {
-            return $this->result(['state' => 'UEditor 接口已关闭'], $request);
+            return $this->responder->state('UEditor 接口已关闭', $request);
         }
 
         $action = (string) $request->param('action', 'config');
         $type = $action === '' ? Action::Config : $this->config->resolveAction($action);
 
         if ($type === null) {
-            return $this->result(['state' => '未知的 action：' . $action], $request);
+            return $this->responder->state('未知的 action：' . $action, $request);
         }
 
         if ($type === Action::Config) {
-            return $this->result($this->config->build(), $request);
+            return $this->responder->send($this->config->build(), $request);
         }
 
         if (!$this->authorize($request)) {
-            return $this->result(['state' => '无操作权限'], $request);
+            return $this->responder->state('无操作权限', $request);
         }
 
         return match ($type) {
@@ -76,19 +77,19 @@ final class UeditorController
         if ($file === null && $type === 'scrawl') {
             $content = $request->param($field, '');
 
-            return $this->result(
+            return $this->responder->send(
                 $this->uploader->uploadScrawl(is_string($content) ? $content : ''),
                 $request
             );
         }
 
         if ($file === null) {
-            return $this->result(['state' => '未找到上传文件'], $request);
+            return $this->responder->state('未找到上传文件', $request);
         }
 
         $payload = UploadFile::fromUploadedFile($file, $type, (array) $this->config->get($type, []));
 
-        return $this->result($this->uploader->upload($type, $payload), $request);
+        return $this->responder->send($this->uploader->upload($type, $payload), $request);
     }
 
     private function lists(string $type, Request $request): Response
@@ -96,7 +97,7 @@ final class UeditorController
         $start = max(0, (int) $request->param('start', 0));
         $size = (int) $request->param('size', $this->config->get('manager.' . $type . '.list_size', 20));
 
-        return $this->result($this->uploader->lists($type, $start, $size), $request);
+        return $this->responder->send($this->uploader->lists($type, $start, $size), $request);
     }
 
     private function catchImages(Request $request): Response
@@ -116,7 +117,7 @@ final class UeditorController
             }
         }
 
-        return $this->result(['state' => 'SUCCESS', 'list' => $list], $request);
+        return $this->responder->send(['state' => 'SUCCESS', 'list' => $list], $request);
     }
 
     private function firstFile(Request $request, string $field): ?UploadedFile
@@ -128,29 +129,5 @@ final class UeditorController
         }
 
         return $file instanceof UploadedFile ? $file : null;
-    }
-
-    /** @param array<string, mixed> $data */
-    private function result(array $data, Request $request): Response
-    {
-        try {
-            $json = json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR);
-        } catch (JsonException) {
-            $json = '{"state":"响应数据编码失败"}';
-        }
-
-        $callback = (string) $request->param('callback', '');
-
-        if ($callback !== '' && preg_match('/^[A-Za-z_$][A-Za-z0-9_$]{0,63}$/', $callback) === 1) {
-            return response($callback . '(' . $json . ');', 200, [
-                'Content-Type' => 'application/javascript; charset=utf-8',
-                'X-Content-Type-Options' => 'nosniff',
-            ]);
-        }
-
-        return response($json, 200, [
-            'Content-Type' => 'application/json; charset=utf-8',
-            'X-Content-Type-Options' => 'nosniff',
-        ]);
     }
 }

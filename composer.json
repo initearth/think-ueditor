@@ -25,7 +25,8 @@
         "source": "https://github.com/initearth/think-ueditor"
     },
     "require": {
-        "php": ">=8.3",
+        "php": ">=8.4",
+        "initearth/think-response": "^9.0",
         "topthink/framework": "^8.1"
     },
     "require-dev": {

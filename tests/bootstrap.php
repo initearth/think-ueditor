@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Initearth\ThinkResponse\Service as ResponseService;
 use think\App;
 use think\Config;
 use think\Container;
@@ -16,6 +17,7 @@ $app->instance('app', $app);
 $config = new Config(dirname(__DIR__));
 $config->set(['ueditor' => require dirname(__DIR__) . '/config/ueditor.php']);
 $app->instance('config', $config);
+(new ResponseService($app))->register();
 
 $examples = glob(dirname(__DIR__) . '/examples*/app');
 

@@ -19,6 +19,8 @@
 
 ## 响应与 JSONP
 
+响应由 `initearth/think-response` 的 `Response` 服务统一构建；`Support\UeditorFormatter` 将其业务码与消息映射为 UEditor Plus 的顶层 JSON 字段，避免五字段包装破坏前端配置读取。
+
 - 默认返回 `application/json; charset=utf-8`，附加 `X-Content-Type-Options: nosniff`
 - 跨域请求携带合法 `callback` 时返回 `callback(...);` 与 `application/javascript; charset=utf-8`
 - 回调仅允许 `[A-Za-z_$][A-Za-z0-9_$]{0,63}`，兼容 UEditor Plus 的 `bd__editor__*` 回调

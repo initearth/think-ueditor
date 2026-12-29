@@ -4,16 +4,25 @@ declare(strict_types=1);
 
 namespace Initearth\ThinkUeditor\Tests;
 
+use Initearth\ThinkResponse\http\JsonResponse;
 use Initearth\ThinkUeditor\Controller\ConfigController;
 use Initearth\ThinkUeditor\Support\Config;
+use Initearth\ThinkUeditor\Support\Responder;
+use think\Container;
 
 class ConfigControllerTest extends TestCase
 {
+    private function makeController(Config $config): ConfigController
+    {
+        return new ConfigController($config, Container::getInstance()->make(Responder::class));
+    }
+
     public function testConfigActionReturnsFrontendConfig(): void
     {
-        $response = (new ConfigController(new Config()))->index($this->makeRequest(['action' => 'config']));
+        $response = $this->makeController(new Config())->index($this->makeRequest(['action' => 'config']));
         $data = json_decode((string) $response->getContent(), true);
 
+        self::assertInstanceOf(JsonResponse::class, $response);
         self::assertSame('application/json; charset=utf-8', $response->getHeader('Content-Type'));
         self::assertSame('nosniff', $response->getHeader('X-Content-Type-Options'));
         self::assertSame('uploadimage', $data['imageActionName']);
@@ -23,14 +32,14 @@ class ConfigControllerTest extends TestCase
 
     public function testDisabledConfigEndpoint(): void
     {
-        $response = (new ConfigController(new Config(['enable' => false])))->index($this->makeRequest());
+        $response = $this->makeController(new Config(['enable' => false]))->index($this->makeRequest());
 
         self::assertSame(['state' => 'UEditor 接口已关闭'], json_decode((string) $response->getContent(), true));
     }
 
     public function testJsonpAllowsOnlySafeCallbacks(): void
     {
-        $controller = new ConfigController(new Config());
+        $controller = $this->makeController(new Config());
 
         $valid = $controller->index($this->makeRequest(['callback' => 'bd__editor__1abc']));
         self::assertSame('application/javascript; charset=utf-8', $valid->getHeader('Content-Type'));
@@ -44,7 +53,7 @@ class ConfigControllerTest extends TestCase
 
     public function testInvalidUtf8ConfigFallsBackSafely(): void
     {
-        $controller = new ConfigController(new Config(['toolbar_shows' => ["bad\xFF" => true]]));
+        $controller = $this->makeController(new Config(['toolbar_shows' => ["bad\xFF" => true]]));
         $response = $controller->index($this->makeRequest());
 
         self::assertSame('{"state":"响应数据编码失败"}', (string) $response->getContent());
@@ -52,7 +61,7 @@ class ConfigControllerTest extends TestCase
 
     public function testUploadActionsAreNotHandledByPackage(): void
     {
-        $response = (new ConfigController(new Config()))->index($this->makeRequest(['action' => 'uploadimage']));
+        $response = $this->makeController(new Config())->index($this->makeRequest(['action' => 'uploadimage']));
 
         self::assertSame('uploadimage', json_decode((string) $response->getContent(), true)['imageActionName']);
     }
