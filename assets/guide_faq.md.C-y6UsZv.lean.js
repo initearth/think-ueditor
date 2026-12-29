@@ -1,0 +1,1 @@
+import{_ as o,o as a,c as d,a2 as t}from"./chunks/framework.D-kZwDkc.js";const u=JSON.parse('{"title":"常见问题","description":"","frontmatter":{},"headers":[],"relativePath":"guide/faq.md","filePath":"guide/faq.md"}'),r={name:"guide/faq.md"};function c(i,e,n,l,s,h){return a(),d("div",null,[...e[0]||(e[0]=[t("",11)])])}const _=o(r,[["render",c]]);export{u as __pageData,_ as default};
