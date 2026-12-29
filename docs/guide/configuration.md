@@ -42,10 +42,10 @@
 
 ## 自定义云上传按钮（fileCloud）
 
-包内已提供 `filecloud` 云上传自定义按钮（UEditor 前端会把工具栏按钮名转为小写，因此配置键统一为 `filecloud`），默认使用独立图片图标 `resources/custom/icons/cloud-upload.svg`：
+包内已提供 `filecloud` 云上传自定义按钮（UEditor 前端会把工具栏按钮名转为小写，因此配置键统一为 `filecloud`），默认复用 `insertimage` 的图标（`edui-iconfont` 码点 `\e605`）：
 
 - `config/ueditor.php` 的 `file_cloud` 配置（`title` / `url` / `width` / `height`）通过 `fileCloud` 字段下发；`toolbar_shows.filecloud` 控制显隐
-- `config/ueditor.php` 的 `toolbar_icons.filecloud` 通过 `image` 指定图片图标（发布后为 `/component/ueditor/icons/cloud-upload.svg`），支持替换为自有图片或 `content` 图标字体
+- `config/ueditor.php` 的 `toolbar_icons.filecloud` 通过 `content` 复用 `insertimage` 图标，也可改为自有 `image` 图片或 `content` 码点
 - `ueditor-buttons.js` 通过 `UE.registerUI('filecloud', ...)` 注册按钮：`file_cloud.url` 为空时触发编辑器 `filecloud` 事件，填写后弹出 iframe 对话框
 - 宿主页面需将 `'filecloud'` 加入 `toolbars`（可克隆 `UEDITOR_CONFIG.toolbars` 后追加），并按如下顺序引入脚本：
 

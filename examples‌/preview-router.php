@@ -121,7 +121,7 @@ if ($path === '/' || $path === '/ueditor-demo.html') {
 
 if (str_starts_with($path, '/component/ueditor/')) {
     $relative = substr($path, strlen('/component/ueditor/'));
-    if ($relative === 'ueditor-icons.js' || $relative === 'ueditor-buttons.js' || str_starts_with($relative, 'icons/')) {
+    if ($relative === 'ueditor-icons.js' || $relative === 'ueditor-buttons.js') {
         return $serveFile($customDir, $relative);
     }
 

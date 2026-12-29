@@ -92,10 +92,10 @@ return [
     // 支持字段：title 悬浮提示、label 文字文案、content iconfont 码点、font_family 字体名、
     //           image 图标图片 URL（优先于 content）、css 追加到 .edui-icon 的额外样式
     'toolbar_icons' => [
-        // 云上传（filecloud）自定义按钮：使用独立图片图标（由 ueditor:publish 发布到 /component/ueditor/icons/）
+        // 云上传（filecloud）自定义按钮：复用 insertimage 的图标（edui-iconfont \e605）
         'filecloud' => [
             'title' => '云上传',
-            'image' => '/component/ueditor/icons/cloud-upload.svg',
+            'content' => '\\e605',
         ],
     ],
 
