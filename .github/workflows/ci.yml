@@ -3,7 +3,6 @@ name: CI
 on:
   push:
     paths-ignore:
-      - 'resources/assets/ueditor/**'
       - 'README.md'
   pull_request:
 
@@ -23,15 +22,6 @@ jobs:
           php-version: ${{ matrix.php }}
           extensions: fileinfo, curl
           coverage: none
-
-      - name: Checkout local think-uploader dependency
-        uses: actions/checkout@v4
-        with:
-          repository: initearth/think-uploader
-          path: think-uploader
-
-      - name: Link path repository
-        run: ln -s "$PWD/think-uploader" "../think-uploader"
 
       - name: Install dependencies
         run: composer install --no-interaction --prefer-dist --no-progress

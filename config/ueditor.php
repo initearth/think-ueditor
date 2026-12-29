@@ -80,7 +80,7 @@ return [
     ],
 
     // 自定义云上传按钮（fileCloud，前端按钮名统一小写为 filecloud）
-    // 点击后调用宿主页面已加载的 layui layer.open 打开 iframe；url 为空时改为触发编辑器 filecloud 事件
+    // 随 fileCloud 字段下发，供宿主自定义按钮脚本读取（如调用 layui layer.open 打开 url）
     'file_cloud' => [
         'title' => '云上传',
         'url' => '/layer/test/1.html',

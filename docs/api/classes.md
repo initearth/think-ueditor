@@ -4,12 +4,9 @@
 
 命名空间：`Initearth\ThinkUeditor\`
 
-- `Service`：绑定 `Support\Config` 单例，加载配置接口路由，注册 `Command\Publish` 命令。
+- `Service`：绑定 `Support\Config` 单例，加载配置接口路由。
 - `Support\Config`：加载 `config/ueditor.php` 并递归合并用户配置；`build(): array` 生成 UEditor Plus 前端配置，`isEnabled(): bool` 判断接口开关。
-- `Support\Responder`：`send(array $data, Request $request): Response` 与 `state(string $message, Request $request): Response`，基于 `initearth/think-response` 输出 UEditor Plus 原生 JSON / JSONP 并附加安全头。
-- `Support\UeditorFormatter`：实现 `Initearth\ThinkResponse\contract\Formatter`，将统一响应适配为 UEditor Plus 顶层 JSON 协议。
-- `Controller\ConfigController`：`index(Request $request): Response`，仅响应 `action=config`，输出 JSON/JSONP。
-- `Command\Publish`：`ueditor:publish` 命令，支持 `--force`（覆盖并清理过期文件）与 `--target`（自定义目标目录）。
+- `Controller\ConfigController`：`index(Request $request): Response`，仅响应 `action=config`，原生输出 UEditor Plus 顶层 JSON / JSONP 并附加安全头。
 
 ## 示例上传接口类
 
@@ -17,7 +14,7 @@
 
 ### `app\controller\UeditorController`
 
-`index(Request $request): Response`：统一入口，依次执行启用检查、action 解析、`auth` 鉴权与分发；顶层捕获异常并输出 UEditor 格式 JSON/JSONP。文件上传与 base64 涂鸦调用 `Initearth\ThinkUploader\Uploader::uploadResult()`，将 `UploadResult` 转换为 UEditor 协议字段；列表与远程抓取仍由 `app\common\ueditor\Uploader` / `Catcher` 提供。
+`index(Request $request): Response`：统一入口，依次执行启用检查、action 解析、`auth` 鉴权与分发；顶层捕获异常并原生输出 UEditor 格式 JSON/JSONP。文件上传、base64 涂鸦、列表与远程抓取均由 `app\common\ueditor\Uploader` / `Catcher` 提供。
 
 ### `app\common\ueditor\Action`
 

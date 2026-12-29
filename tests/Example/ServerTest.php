@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace Initearth\ThinkUeditor\Tests\Example;
 
-use think\facade\Config;
-
 class ServerTest extends ExampleTestCase
 {
     public function testConfigActionReturnsFrontendConfig(): void
@@ -87,7 +85,7 @@ class ServerTest extends ExampleTestCase
         self::assertFileExists($this->tempDir . $data['url']);
     }
 
-    public function testUploadUsesThinkUploaderDiskAndRules(): void
+    public function testUploadWritesToConfiguredStorage(): void
     {
         $server = $this->makeServer();
         $file = $this->tempUploadedFile($this->samplePng(), 'photo.png');
@@ -104,15 +102,12 @@ class ServerTest extends ExampleTestCase
 
         self::assertSame('SUCCESS', $data['state']);
         self::assertStringStartsWith('/ueditor/image/', $data['url']);
+        self::assertSame('photo.png', $data['original']);
         self::assertSame('.png', $data['type']);
         self::assertFileExists($this->tempDir . $data['url']);
-
-        $disk = Config::get('filesystem.disks.ueditor');
-        self::assertSame('initearth', $disk['type']);
-        self::assertSame($this->tempDir, rtrim($disk['root'], '/\\'));
     }
 
-    public function testUploadRejectsDisallowedExtensionWithThinkUploaderRules(): void
+    public function testUploadRejectsDisallowedExtension(): void
     {
         $server = $this->makeServer();
         $file = $this->tempUploadedFile('<?php echo 1;', 'shell.php');

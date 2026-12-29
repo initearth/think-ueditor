@@ -4,17 +4,15 @@ declare(strict_types=1);
 
 namespace Initearth\ThinkUeditor\Tests;
 
-use Initearth\ThinkResponse\http\JsonResponse;
 use Initearth\ThinkUeditor\Controller\ConfigController;
 use Initearth\ThinkUeditor\Support\Config;
-use Initearth\ThinkUeditor\Support\Responder;
-use think\Container;
+use think\Response;
 
 class ConfigControllerTest extends TestCase
 {
     private function makeController(Config $config): ConfigController
     {
-        return new ConfigController($config, Container::getInstance()->make(Responder::class));
+        return new ConfigController($config);
     }
 
     public function testConfigActionReturnsFrontendConfig(): void
@@ -22,7 +20,7 @@ class ConfigControllerTest extends TestCase
         $response = $this->makeController(new Config())->index($this->makeRequest(['action' => 'config']));
         $data = json_decode((string) $response->getContent(), true);
 
-        self::assertInstanceOf(JsonResponse::class, $response);
+        self::assertInstanceOf(Response::class, $response);
         self::assertSame('application/json; charset=utf-8', $response->getHeader('Content-Type'));
         self::assertSame('nosniff', $response->getHeader('X-Content-Type-Options'));
         self::assertSame('uploadimage', $data['imageActionName']);
@@ -43,6 +41,7 @@ class ConfigControllerTest extends TestCase
 
         $valid = $controller->index($this->makeRequest(['callback' => 'bd__editor__1abc']));
         self::assertSame('application/javascript; charset=utf-8', $valid->getHeader('Content-Type'));
+        self::assertSame('nosniff', $valid->getHeader('X-Content-Type-Options'));
         self::assertStringStartsWith('bd__editor__1abc({"imageActionName"', (string) $valid->getContent());
 
         foreach (['alert(1)', 'UE.callback_1', 'a.b'] as $callback) {

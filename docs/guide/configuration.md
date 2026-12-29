@@ -16,18 +16,21 @@
 | `manager` | 图片/文件列表的 action、每页条数与扩展名白名单 |
 | `toolbar_shows` | 下发为 `toolbarShows`，按按钮名控制工具栏显示 |
 | `shortcut_menu_shows` | 下发为 `shortcutMenuShows`，按按钮名控制右键菜单显示 |
+| `toolbar_icons` | 下发为 `toolbarIcons`，向宿主自定义图标脚本提供按钮图标配置 |
+| `file_cloud` | 下发为 `fileCloud`，向宿主自定义按钮脚本提供云上传弹窗参数 |
 
 ## 响应与 JSONP
 
-响应由 `initearth/think-response` 的 `Response` 服务统一构建；`Support\UeditorFormatter` 将其业务码与消息映射为 UEditor Plus 的顶层 JSON 字段，避免五字段包装破坏前端配置读取。
+响应由 `ConfigController` 原生构建为 UEditor Plus 要求的顶层 JSON，不套用额外的包装字段：
 
 - 默认返回 `application/json; charset=utf-8`，附加 `X-Content-Type-Options: nosniff`
 - 跨域请求携带合法 `callback` 时返回 `callback(...);` 与 `application/javascript; charset=utf-8`
 - 回调仅允许 `[A-Za-z_$][A-Za-z0-9_$]{0,63}`，兼容 UEditor Plus 的 `bd__editor__*` 回调
+- 编码失败（如非法 UTF-8）时降级返回 `{"state":"响应数据编码失败"}`
 
-## 工具栏图标配置
+## 工具栏图标与自定义按钮
 
-工具栏图标在 `config/ueditor.php` 的 `toolbar_icons` 中配置，由配置接口以 `toolbarIcons` 字段下发。键为按钮名，支持 `title`、`label`、`content`（iconfont 码点）、`font_family`、`image` 与 `css`；既可为内置按钮覆盖图标，也可为通过 `UE.registerUI` 注册的自定义按钮提供图标：
+工具栏图标在 `config/ueditor.php` 的 `toolbar_icons` 中配置，由配置接口以 `toolbarIcons` 字段下发。键为按钮名，支持 `title`、`label`、`content`（iconfont 码点）、`font_family`、`image` 与 `css`：
 
 ```php
 'toolbar_icons' => [
@@ -38,39 +41,7 @@
 ],
 ```
 
-`ueditor:publish` 同时发布包内 `resources/custom/ueditor-icons.js` 与 `resources/custom/ueditor-buttons.js` 到 `public/component/ueditor/`。两者位于上游产物目录之外，不会被 `sync-ueditor.yml` 覆盖，也不会被 `--force` 清理。
-
-## 自定义云上传按钮（fileCloud）
-
-包内已提供 `filecloud` 云上传自定义按钮（UEditor 前端会把工具栏按钮名转为小写，因此配置键统一为 `filecloud`），默认复用 `insertimage` 的图标（`edui-iconfont` 码点 `\e605`）：
-
-- `config/ueditor.php` 的 `file_cloud` 配置（`title` / `url` / `area` / `shadeClose` / `shade`）通过 `fileCloud` 字段下发；`toolbar_shows.filecloud` 控制显隐，`url` 即 `layer.open` 打开的 iframe 地址
-- `config/ueditor.php` 的 `toolbar_icons.filecloud` 通过 `content` 复用 `insertimage` 图标，也可改为自有 `image` 图片或 `content` 码点
-- `ueditor-buttons.js` 通过 `UE.registerUI('filecloud', ...)` 注册按钮：点击后调用宿主页面已加载的 layui `layer.open({ type: 2, title, shadeClose, shade, area, content })`；本包不引入 layui。`url` 为空或宿主未加载 `layer` 时降级触发编辑器 `filecloud` 事件
-- 宿主页面需自行加载 layui（暴露全局 `layer` 或 `layui.layer`），将 `'filecloud'` 加入 `toolbars`（可克隆 `UEDITOR_CONFIG.toolbars` 后追加），并按如下顺序引入脚本：
-
-```html
-<script src="/path/to/layui.js"></script>
-<script>
-layui.use(function () {
-    window.layer = layui.layer;
-});
-</script>
-<script src="/component/ueditor/ueditor.config.js"></script>
-<script src="/component/ueditor/ueditor.all.js"></script>
-<script src="/component/ueditor/ueditor-icons.js"></script>
-<script src="/component/ueditor/ueditor-buttons.js"></script>
-<script>
-var toolbars = UEDITOR_CONFIG.toolbars.map(function (row) { return row.slice(); });
-toolbars[toolbars.length - 1].push('filecloud');
-var ue = UE.getEditor('editor', { serverUrl: '/ueditor/server', toolbars: toolbars });
-ue.addListener('filecloud', function () {
-    // 未配置 url 或未加载 layer 时的降级处理
-});
-</script>
-```
-
-示例页 `examples/public/ueditor-demo.html` 可直接参考。
+`file_cloud` 配置（`title` / `url` / `area` / `shadeClose` / `shade`）以 `fileCloud` 下发，`toolbar_shows.filecloud` 控制显隐。本包不提供 `ueditor-icons.js`、`ueditor-buttons.js` 或 layui；自定义按钮脚本与图标运行时由宿主页面自行实现，例如用 `UE.registerUI('filecloud', ...)` 读取 `editor.options.fileCloud` 并调用宿主已加载的 `layer.open({ type: 2, title, shadeClose, shade, area, content })` 打开 `file_cloud.url`。
 
 ## 配置合并
 

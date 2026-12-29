@@ -1,7 +1,7 @@
 <?php
 
-// 前端配置接口配置：仅用于向 UEditor Plus 下发 config，本包不处理上传请求。
-// 上传接口示例见 examples/ 目录。
+// UEditor Plus 前端配置：本文件供 action=config 接口下发，并由示例上传控制器读取。
+// 生产环境请自行配置鉴权与存储路径。
 
 return [
     // 是否启用配置接口，关闭后返回“UEditor 接口已关闭”
@@ -81,7 +81,7 @@ return [
     ],
 
     // 自定义云上传按钮（fileCloud，前端按钮名统一小写为 filecloud）
-    // 点击后调用宿主页面已加载的 layui layer.open 打开 iframe；url 为空时改为触发编辑器 filecloud 事件
+    // 随 fileCloud 字段下发，供宿主自定义按钮脚本读取（如调用 layui layer.open 打开 url）
     'file_cloud' => [
         'title' => '云上传',
         'url' => '/layer/test/1.html',

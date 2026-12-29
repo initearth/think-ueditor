@@ -10,15 +10,14 @@
             "role": "Developer"
         }
     ],
-    "description": "UEditor Plus 的 ThinkPHP 8 静态资源集成包，内置前端产物与发布命令",
+    "description": "UEditor Plus 的 ThinkPHP 8 配置接口包",
     "type": "library",
     "license": "Apache-2.0",
     "keywords": [
         "thinkphp",
         "ueditor",
         "ueditor-plus",
-        "editor",
-        "upload"
+        "editor"
     ],
     "support": {
         "issues": "https://github.com/initearth/think-ueditor/issues",
@@ -26,19 +25,8 @@
     },
     "require": {
         "php": ">=8.4",
-        "initearth/think-response": "^9.0",
-        "initearth/think-uploader": "dev-main",
         "topthink/framework": "^8.1"
     },
-    "repositories": [
-        {
-            "type": "path",
-            "url": "../think-uploader",
-            "options": {
-                "symlink": true
-            }
-        }
-    ],
     "require-dev": {
         "phpstan/phpstan": "^2.1",
         "phpunit/phpunit": "^11.5"
@@ -63,10 +51,6 @@
         ]
     },
     "extra": {
-        "ueditor-plus": {
-            "version": "4.5.0",
-            "variant": "dist"
-        },
         "think": {
             "services": [
                 "Initearth\\ThinkUeditor\\Service"

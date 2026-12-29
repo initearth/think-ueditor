@@ -5,6 +5,7 @@ declare(strict_types=1);
 /**
  * 本地预览路由：仅用于 php -S 预览 examples/ 中的上传接口示例，请勿用于生产环境。
  * 启动：php -S 127.0.0.1:8100 examples/preview-router.php
+ * 前端静态资源需自行放入 examples/public/component/ueditor/。
  */
 
 use app\common\ueditor\Catcher;
@@ -12,9 +13,6 @@ use app\common\ueditor\Config;
 use app\common\ueditor\LocalStorage;
 use app\common\ueditor\Uploader;
 use app\controller\UeditorController;
-use Initearth\ThinkResponse\Service as ResponseService;
-use Initearth\ThinkUploader\Service as UploaderService;
-use Initearth\ThinkUeditor\Support\Responder;
 use think\App;
 use think\Config as ThinkConfig;
 use think\Container;
@@ -22,8 +20,7 @@ use think\Request;
 
 $exampleDir = __DIR__;
 $rootDir = dirname($exampleDir);
-$assetDir = $rootDir . '/resources/assets/ueditor';
-$customDir = $rootDir . '/resources/custom';
+$editorDir = $exampleDir . '/public/component/ueditor';
 $storageDir = $exampleDir . '/public/storage';
 
 require_once $rootDir . '/vendor/autoload.php';
@@ -48,15 +45,12 @@ $app->instance('app', $app);
 $thinkConfig = new ThinkConfig($rootDir);
 $thinkConfig->set(['ueditor' => require $exampleDir . '/config/ueditor.php']);
 $app->instance('config', $thinkConfig);
-(new ResponseService($app))->register();
-(new UploaderService($app))->register();
 
 $storage = new LocalStorage($config);
 $controller = new UeditorController(
     $config,
     new Uploader($config, $storage),
-    new Catcher($config, $storage),
-    $app->make(Responder::class)
+    new Catcher($config, $storage)
 );
 
 $path = rawurldecode((string) parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH));
@@ -120,12 +114,7 @@ if ($path === '/' || $path === '/ueditor-demo.html') {
 }
 
 if (str_starts_with($path, '/component/ueditor/')) {
-    $relative = substr($path, strlen('/component/ueditor/'));
-    if ($relative === 'ueditor-icons.js' || $relative === 'ueditor-buttons.js') {
-        return $serveFile($customDir, $relative);
-    }
-
-    return $serveFile($assetDir, $relative);
+    return $serveFile($editorDir, substr($path, strlen('/component/ueditor/')));
 }
 
 if (str_starts_with($path, '/storage/')) {

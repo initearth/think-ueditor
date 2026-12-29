@@ -1,5 +1,7 @@
 # 前端接入
 
+自行准备 UEditor Plus 前端产物并放入 `public/component/ueditor/` 后接入：
+
 ```html
 <script>window.UEDITOR_HOME_URL = '/component/ueditor/';</script>
 <script src="/component/ueditor/ueditor.config.js"></script>
@@ -33,9 +35,11 @@ var ue = UE.getEditor('editor', {
 });
 ```
 
+自定义按钮（如 `filecloud`）及图标运行时脚本由宿主页面自行实现，后端仅下发 `toolbarIcons` 与 `fileCloud` 配置，详见[配置接口](./configuration.md)。
+
 ## 浏览器缓存
 
-资源目录内含 `version.txt`，前端可在 URL 后追加版本号参数规避缓存：
+前端可在资源 URL 后追加版本号参数规避缓存：
 
 ```html
 <script src="/component/ueditor/ueditor.all.js?v=4.5.0"></script>

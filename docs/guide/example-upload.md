@@ -1,6 +1,6 @@
 # 上传接口示例
 
-`examples/` 目录提供一套完整的 ThinkPHP 8 后端上传接口参考实现，不属于包的自动注册内容，可按应用需求复制并改造。
+`examples/` 目录提供一套仅依赖 `topthink/framework` 的 ThinkPHP 8 后端上传接口原生参考实现，不属于包的自动注册内容，可按应用需求复制并改造。
 
 ## 文件映射
 
@@ -11,8 +11,15 @@
 | `config/ueditor.php` | `config/ueditor.php` | 上传与鉴权配置 |
 | `route/ueditor.php` | `route/ueditor.php` | 注册 `/ueditor/server` 路由 |
 | `public/ueditor-demo.html` | `public/ueditor-demo.html` | 编辑器演示页 |
+| `preview-router.php` | 不复制 | 仅用于本地 `php -S` 预览 |
 
-复制后执行 `php think ueditor:publish` 发布前端静态资源，并在 `config/ueditor.php` 中配置鉴权与存储目录，然后访问 `/ueditor-demo.html` 验证。
+复制后自行准备 UEditor Plus 前端资源放入 `public/component/ueditor/`，覆盖 `/ueditor/server` 路由，并在 `config/ueditor.php` 中配置鉴权与存储目录，然后访问 `/ueditor-demo.html` 验证。也可在项目根目录启动本地预览路由：
+
+```bash
+php -S 127.0.0.1:8100 examples/preview-router.php
+```
+
+启动前需将 UEditor Plus 前端文件放入 `examples/public/component/ueditor/`。
 
 ## 常用配置
 
@@ -27,20 +34,23 @@
 | `storage.url` | 资源访问 URL 前缀，默认 `/storage` |
 | `storage.date_format` | 按日期分目录的格式，默认 `Ymd` |
 | `image.allow_exts` / `image.max_size` | 图片扩展名白名单与最大字节数 |
+| `scrawl.allow_exts` / `scrawl.max_size` | 涂鸦扩展名白名单与最大字节数 |
 | `catcher.enable` | 是否开启远程图片抓取，默认关闭 |
 | `manager.image.list_size` | 图片列表默认每页条数，请求 `size` 限制在 1~100 |
 | `toolbar_shows` / `shortcut_menu_shows` | 经 `config` 接口下发为 `toolbarShows` / `shortcutMenuShows` |
 
 嵌套配置递归合并：关联数组逐键合并，列表（如 `allow_exts`）整体替换。因此只修改 `manager.image.list_size` 不会影响 `manager.file`。
 
-## 文件上传与 think-uploader
+## 原生上传实现
 
-示例控制器的文件上传（`uploadimage`、`uploadscrawl`、`uploadvideo`、`uploadaudio`、`uploadfile`）统一调用 `Initearth\ThinkUploader\Uploader::uploadResult()`：
+示例控制器的文件上传（`uploadimage`、`uploadscrawl`、`uploadvideo`、`uploadaudio`、`uploadfile`）统一由 `app\common\ueditor\Uploader` 处理：
 
-- 本地开发以 `dev-main` 通过 Composer `path` 仓库引入 `../think-uploader`（即 `D:\AiCode\packagist\think-uploader`），CI 会检出同级仓库并建立链接
-- 按 `storage.root` / `storage.url` 动态声明 `filesystem.disks.ueditor`（`type => initearth`），上传目录为 `ueditor/{type}/{date}`
-- `max_size` / `allow_exts` 分别映射为 ThinkPHP `fileSize` / `fileExt` 校验规则，`UploadResult` 转换为 UEditor 协议响应
-- base64 涂鸦解码为临时文件后走同一上传管线；在线列表与远程抓取仍由 `app/common/ueditor/` 提供
+- 仅依赖 `topthink/framework` 与 PHP 基础扩展，无额外 Composer 依赖
+- `UploadFile::fromUploadedFile()` 使用 `finfo` 嗅探文件头 MIME 并清洗原始文件名
+- `Uploader::validate()` 按类型校验 `allow_exts` 白名单、`max_size`、可执行 MIME 与图片内容
+- `LocalStorage::save()` 写入 `ueditor/{type}/{date}` 目录，随机文件名且不覆盖已有文件
+- base64 涂鸦由 `Uploader::uploadScrawl()` 解码后复用同一条校验与存储管线；在线列表与远程抓取由 `LocalStorage` 与 `Catcher` 提供
+- 响应由控制器原生输出 JSON / JSONP，带回调白名单与 `X-Content-Type-Options: nosniff`
 
 ## 自定义云存储
 

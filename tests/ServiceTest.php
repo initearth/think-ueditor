@@ -4,16 +4,14 @@ declare(strict_types=1);
 
 namespace Initearth\ThinkUeditor\Tests;
 
-use Initearth\ThinkUeditor\Command\Publish;
 use Initearth\ThinkUeditor\Service;
 use Initearth\ThinkUeditor\Support\Config;
-use ReflectionClass;
 use ReflectionProperty;
 use think\Console;
 
 class ServiceTest extends TestCase
 {
-    public function testServiceBindsConfigAndRegistersPublishCommand(): void
+    public function testServiceBindsConfigAndRegistersNoCommands(): void
     {
         Console::flushStartCallbacks();
 
@@ -25,14 +23,7 @@ class ServiceTest extends TestCase
         self::assertSame('/ueditor/server', app()->make(Config::class)->get('route'));
 
         $callbacks = (new ReflectionProperty(Console::class, 'startCallbacks'))->getValue();
-        self::assertCount(1, $callbacks);
-
-        $console = (new ReflectionClass(Console::class))->newInstanceWithoutConstructor();
-        (new ReflectionProperty(Console::class, 'app'))->setValue($console, app());
-        $callbacks[0]($console);
-
-        $commands = (new ReflectionProperty(Console::class, 'commands'))->getValue($console);
-        self::assertInstanceOf(Publish::class, $commands['ueditor:publish']);
+        self::assertCount(0, $callbacks);
 
         Console::flushStartCallbacks();
     }
